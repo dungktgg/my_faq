@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>edu</title>
+  <style>
+    @font-face {
+      font-family: "DIN";
+      src: url("/DINfont.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+
+    body {
+      font-family: "DIN", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #a97954;
+      color: #34000b;
+      min-height: 100vh;
+      padding: 40px 20px;
+      text-transform: lowercase;
+      line-height: 1.6;
+    }
+
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #f6f2ea;
+      border: 1px solid #a97954;
+      padding: 28px 24px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    tr { border-bottom: 1px solid rgba(52,0,11,0.12); }
+    tr:last-child { border-bottom: none; }
+
+    td { padding: 9px 0; vertical-align: top; }
+    td:first-child { color: #532c2e; width: 32%; }
+    td:last-child { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>edu</h1>
+    <table>
+      <tr><td>lớp 8</td><td>tin học trẻ thị xã</td></tr>
+      <tr><td>lớp 9</td><td>hsg toán thị xã, tỉnh</td></tr>
+      <tr><td>lớp 10</td><td>hsg tin học — giải ba</td></tr>
+      <tr><td>lớp 11</td><td>hsg tin học — giải nhì</td></tr>
+      <tr><td>lớp 12</td><td>hsg tin học — giải ba</td></tr>
+    </table>
+  </div>
+</body>
+</html>
