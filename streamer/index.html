@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="streamer radar — track top vietnam & global streamers, avatars, live status, streams/month, rankings, and followers." />
+  <title>vincent — streamer radar</title>
+  <style>
+    @font-face {
+      font-family: "DINNextRoundedLTW01-Regular";
+      src: url("/DINfont.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-color: #a97954;       /* leather */
+      --card-bg: #f6f2ea;       /* parchment */
+      --text-color: #34000b;     /* crimson */
+      --subtext-color: #532c2e;  /* binding */
+      --border-color: #a97954;   /* oak */
+      --line-subtle: rgba(52, 0, 11, 0.14);
+      --btn-bg: #f6f2ea;
+      --btn-text: #532c2e;
+      --btn-border: #a97954;
+      --accent-bg: #532c2e;
+      --accent-text: #f6f2ea;
+      --live-bg: #34000b;
+      --live-text: #f6f2ea;
+      --live-dot: #ff4d4d;
+      --off-bg: rgba(83, 44, 46, 0.08);
+      --off-text: #532c2e;
+      --lazy-bg: rgba(83, 44, 46, 0.06);
+      --shadow-color: rgba(52, 0, 11, 0.15);
+      --main-font: "DINNextRoundedLTW01-Regular", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #532c2e;
+      --card-bg: #34000b;
+      --text-color: #f6f2ea;
+      --subtext-color: #e4d4c8;
+      --border-color: #a97954;
+      --line-subtle: rgba(246, 242, 234, 0.16);
+      --btn-bg: #34000b;
+      --btn-text: #f6f2ea;
+      --btn-border: #a97954;
+      --accent-bg: #c29b87;
+      --accent-text: #34000b;
+      --live-bg: #f6f2ea;
+      --live-text: #34000b;
+      --live-dot: #d92626;
+      --off-bg: rgba(246, 242, 234, 0.09);
+      --off-text: #e4d4c8;
+      --lazy-bg: rgba(246, 242, 234, 0.05);
+      --shadow-color: rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body,
+    h1, h2, p, label, button, a, strong, span, div, select, input {
+      text-transform: lowercase;
+    }
+
+    .keep-case {
+      text-transform: none;
+    }
+
+    body {
+      font-family: var(--main-font);
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding: 36px 20px 60px;
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 14px;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      pointer-events: none;
+    }
+
+    .top-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .control-btn {
+      font-family: inherit;
+      background: var(--btn-bg);
+      color: var(--text-color);
+      border: 1px solid var(--btn-border);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    .control-btn:hover,
+    .control-btn:focus-visible {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
+      outline: none;
+    }
+
+    .control-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    header {
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line-subtle);
+      padding-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtext {
+      color: var(--subtext-color);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    .sync-status {
+      font-size: 0.85rem;
+      color: var(--subtext-color);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+    }
+
+    /* Summary Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 12px 14px;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button.stat-box {
+      cursor: pointer;
+    }
+
+    button.stat-box:hover {
+      border-color: var(--text-color);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--subtext-color);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Controls / Filter Bar */
+    .controls-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      background: var(--btn-bg);
+      color: var(--text-color);
+      border: 1px solid var(--btn-border);
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.3fr auto auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input,
+    .filter-select {
+      font-family: inherit;
+      background: var(--btn-bg);
+      color: var(--text-color);
+      border: 1px solid var(--btn-border);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus,
+    .filter-select:focus {
+      border-color: var(--text-color);
+    }
+
+    /* Custom Add Drawer */
+    .add-drawer {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--text-color);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .add-drawer.open {
+      display: block;
+    }
+
+    .add-drawer h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .add-form {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 0.75fr 0.75fr 0.65fr auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .add-submit {
+      font-family: inherit;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-bg);
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Streamer Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .card.is-live {
+      border-color: var(--text-color);
+      box-shadow: 0 0 0 1px var(--text-color);
+    }
+
+    .card.is-lazy {
+      opacity: 0.84;
+      background: var(--card-bg);
+    }
+
+    .card.is-lazy:hover {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rank-badge {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+    }
+
+    .region-badge {
+      font-size: 0.76rem;
+      color: var(--subtext-color);
+      border: 1px solid var(--line-subtle);
+      padding: 2px 7px;
+    }
+
+    .lazy-badge {
+      font-size: 0.75rem;
+      color: var(--subtext-color);
+      background: var(--lazy-bg);
+      border: 1px dashed var(--border-color);
+      padding: 2px 7px;
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border: 1px solid transparent;
+    }
+
+    .status-badge.live {
+      background: var(--live-bg);
+      color: var(--live-text);
+    }
+
+    .status-badge.off {
+      background: var(--off-bg);
+      color: var(--off-text);
+      border-color: var(--line-subtle);
+    }
+
+    .status-badge.checking {
+      background: var(--off-bg);
+      color: var(--subtext-color);
+      border-color: var(--border-color);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .status-badge.live .dot {
+      background: var(--live-dot);
+      animation: blink 1.3s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .mini-check-btn,
+    .fav-btn,
+    .remove-custom-btn {
+      font-family: inherit;
+      background: transparent;
+      border: 1px solid var(--line-subtle);
+      color: var(--subtext-color);
+      cursor: pointer;
+      padding: 2px 8px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .mini-check-btn:hover,
+    .remove-custom-btn:hover {
+      border-color: var(--text-color);
+      color: var(--text-color);
+    }
+
+    .fav-btn {
+      font-size: 1rem;
+      padding: 1px 8px;
+    }
+
+    .fav-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
+    }
+
+    /* Identity + Avatar */
+    .card-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-box {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      position: relative;
+      border: 1px solid var(--border-color);
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card.is-live .avatar-box {
+      border: 2px solid var(--live-dot);
+    }
+
+    .avatar-initials {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+
+    .avatar-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .identity-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .streamer-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .streamer-meta {
+      font-size: 0.84rem;
+      color: var(--subtext-color);
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 2-Column Metrics Row: Followers + Streams/Mo */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line-subtle);
+      background: var(--off-bg);
+    }
+
+    .metric-cell {
+      padding: 7px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .metric-cell + .metric-cell {
+      border-left: 1px solid var(--line-subtle);
+    }
+
+    .metric-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .metric-lbl {
+      font-size: 0.76rem;
+      color: var(--subtext-color);
+      text-align: right;
+    }
+
+    .uptime-note {
+      font-size: 0.82rem;
+      color: var(--text-color);
+      background: var(--off-bg);
+      border-left: 2px solid var(--text-color);
+      padding: 4px 8px;
+    }
+
+    /* Platforms Row */
+    .platforms-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .platform-pill {
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      background: var(--btn-bg);
+      text-decoration: none;
+    }
+
+    .platform-pill:hover {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
+    }
+
+    .platform-pill.is-primary {
+      border-color: var(--text-color);
+    }
+
+    /* One-click watch button */
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .watch-btn {
+      flex: 1;
+      display: block;
+      text-align: center;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--btn-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .watch-btn:hover {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
+    }
+
+    .card.is-live .watch-btn {
+      background: var(--live-bg);
+      color: var(--live-text);
+      border-color: var(--live-bg);
+    }
+
+    .card.is-live .watch-btn:hover {
+      opacity: 0.88;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--subtext-color);
+    }
+
+    footer {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 16px 20px;
+      font-size: 0.85rem;
+      color: var(--subtext-color);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--text-color);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 780px) {
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .filter-row {
+        grid-template-columns: 1fr;
+      }
+
+      .add-form {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="top-bar-group">
+        <a href="/" class="control-btn" id="btn-home">← home</a>
+        <button type="button" class="control-btn" id="btn-sync">↻ sync live</button>
+        <button type="button" class="control-btn" id="btn-toggle-add">+ add</button>
+      </div>
+      <div class="top-bar-group">
+        <button type="button" class="control-btn" id="lang-toggle"></button>
+        <button type="button" class="control-btn" id="theme-toggle"></button>
+      </div>
+    </div>
+
+    <header>
+      <div>
+        <h1 id="page-title"></h1>
+        <p class="subtext" id="page-sub"></p>
+      </div>
+      <div class="sync-status" id="sync-status"></div>
+    </header>
+
+    <div class="stats-strip">
+      <div class="stat-box">
+        <span class="stat-label" id="lbl-stat-total"></span>
+        <span class="stat-value" id="val-stat-total">0</span>
+      </div>
+      <button type="button" class="stat-box" id="btn-stat-live">
+        <span class="stat-label" id="lbl-stat-live"></span>
+        <span class="stat-value" id="val-stat-live">0</span>
+      </button>
+      <button type="button" class="stat-box" id="btn-stat-fav">
+        <span class="stat-label" id="lbl-stat-fav"></span>
+        <span class="stat-value" id="val-stat-fav">0</span>
+      </button>
+      <div class="stat-box">
+        <span class="stat-label" id="lbl-stat-reach"></span>
+        <span class="stat-value" id="val-stat-reach">0</span>
+      </div>
+    </div>
+
+    <div class="add-drawer" id="add-drawer">
+      <h2 id="add-title"></h2>
+      <form class="add-form" id="add-form">
+        <input type="text" id="custom-name" class="search-input" required placeholder="display name" />
+        <input type="text" id="custom-handle" class="search-input keep-case" required placeholder="handle (e.g. shroud or @MixiGaming3con)" />
+        <select id="custom-platform" class="filter-select">
+          <option value="twitch">twitch</option>
+          <option value="youtube">youtube</option>
+          <option value="kick">kick</option>
+          <option value="tiktok">tiktok</option>
+        </select>
+        <select id="custom-region" class="filter-select">
+          <option value="vn">vietnam</option>
+          <option value="global">global</option>
+        </select>
+        <input type="number" id="custom-spm" class="search-input" min="0" max="60" value="15" title="streams per month" placeholder="streams/mo" />
+        <button type="submit" class="add-submit" id="btn-add-submit">save</button>
+      </form>
+    </div>
+
+    <div class="controls-panel">
+      <div class="filter-tabs" id="region-tabs"></div>
+      <div class="filter-row">
+        <input type="search" id="search-input" class="search-input" autocomplete="off" />
+        <select id="topic-filter" class="filter-select"></select>
+        <select id="platform-filter" class="filter-select"></select>
+        <select id="sort-select" class="filter-select"></select>
+      </div>
+    </div>
+
+    <div class="grid" id="streamer-grid"></div>
+
+    <footer>
+      <span id="footer-note"></span>
+      <span>
+        <a href="/faq">faq</a> ·
+        <a href="/edu">edu</a> ·
+        <a href="/shop">shop</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    /* ------------------------------------------------------------
+       STREAMER ROSTER — Vietnam & Global creators
+       Default radar sort puts LIVE streamers at the very top,
+       active streamers in the middle, and lazy streamers (<=5/mo)
+       gradually down toward the bottom.
+       ------------------------------------------------------------ */
+    const BASE_STREAMERS = [
+      // ── VIETNAM ──
+      {
+        id: "cris-devil-gamer",
+        name: "cris devil gamer",
+        alias: "cris phan",
+        region: "vn",
+        topic: "variety",
+        category: "variety / gaming / vlog",
+        primary: "youtube",
+        followers: 11300000,
+        followerUnit: "subs",
+        streamsPerMonth: 2,
+        platforms: { youtube: "https://www.youtube.com/@CrisDevilGamer/live" },
+        ytHandle: "@CrisDevilGamer"
+      },
+      {
+        id: "do-mixi",
+        name: "độ mixi",
+        alias: "mixigaming",
+        region: "vn",
+        topic: "variety",
+        category: "gta v / talkshow / variety",
+        primary: "youtube",
+        followers: 8410000,
+        followerUnit: "subs",
+        streamsPerMonth: 24,
+        platforms: {
+          youtube: "https://www.youtube.com/@MixiGaming3con/live",
+          nimo: "https://www.nimo.tv/mixi"
+        },
+        ytHandle: "@MixiGaming3con"
+      },
+      {
+        id: "misthy",
+        name: "misthy",
+        alias: "lê thy ngọc",
+        region: "vn",
+        topic: "variety",
+        category: "talkshow / variety / gaming",
+        primary: "youtube",
+        followers: 6390000,
+        followerUnit: "subs",
+        streamsPerMonth: 12,
+        platforms: {
+          youtube: "https://www.youtube.com/@misthytv/live",
+          tiktok: "https://www.tiktok.com/@mcmisthy"
+        },
+        ytHandle: "@misthytv",
+        tiktokUser: "mcmisthy"
+      },
+      {
+        id: "vinhmc",
+        name: "vinhmc",
+        alias: "minecraft / roblox",
+        region: "vn",
+        topic: "variety",
+        category: "minecraft / roblox / variety",
+        primary: "youtube",
+        followers: 5290000,
+        followerUnit: "subs",
+        streamsPerMonth: 10,
+        platforms: { youtube: "https://www.youtube.com/@VinhMC102/live" },
+        ytHandle: "@VinhMC102"
+      },
+      {
+        id: "pewpew",
+        name: "pewpew",
+        alias: "hoàng văn khoa",
+        region: "vn",
+        topic: "variety",
+        category: "talkshow / reaction / variety",
+        primary: "youtube",
+        followers: 3750000,
+        followerUnit: "subs",
+        streamsPerMonth: 8,
+        platforms: { youtube: "https://www.youtube.com/@PewPew/live" },
+        ytHandle: "@PewPew"
+      },
+      {
+        id: "linh-ngoc-dam",
+        name: "linh ngọc đàm",
+        alias: "đàm tổng",
+        region: "vn",
+        topic: "variety",
+        category: "lifestyle / gaming",
+        primary: "youtube",
+        followers: 2900000,
+        followerUnit: "subs",
+        streamsPerMonth: 6,
+        platforms: { youtube: "https://www.youtube.com/@linhngocdam/live" },
+        ytHandle: "@linhngocdam"
+      },
+      {
+        id: "rambo",
+        name: "rambo",
+        alias: "tui tên bô",
+        region: "vn",
+        topic: "fps",
+        category: "pubg / gta / refund",
+        primary: "youtube",
+        followers: 2330000,
+        followerUnit: "subs",
+        streamsPerMonth: 22,
+        platforms: { youtube: "https://www.youtube.com/@TUIT%C3%8ANB%C3%94/live" },
+        ytHandle: "@TUITÊNBÔ"
+      },
+      {
+        id: "truc-tiep-game",
+        name: "trực tiếp game",
+        alias: "dũng ct",
+        region: "vn",
+        topic: "variety",
+        category: "horror / indie / co-op",
+        primary: "youtube",
+        followers: 2050000,
+        followerUnit: "subs",
+        streamsPerMonth: 22,
+        platforms: { youtube: "https://www.youtube.com/@tructiepgame-official/live" },
+        ytHandle: "@tructiepgame-official"
+      },
+      {
+        id: "bac-gau",
+        name: "bác gấu",
+        alias: "free fire",
+        region: "vn",
+        topic: "fps",
+        category: "free fire / mobile",
+        primary: "youtube",
+        followers: 2040000,
+        followerUnit: "subs",
+        streamsPerMonth: 24,
+        platforms: { youtube: "https://www.youtube.com/@bacgau2073/live" },
+        ytHandle: "@bacgau2073"
+      },
+      {
+        id: "dung-senpai",
+        name: "dũng senpai",
+        alias: "dungsenpai",
+        region: "vn",
+        topic: "variety",
+        category: "horror / story / variety",
+        primary: "youtube",
+        followers: 1990000,
+        followerUnit: "subs",
+        streamsPerMonth: 12,
+        platforms: { youtube: "https://www.youtube.com/@dungsenpai/live" },
+        ytHandle: "@dungsenpai"
+      },
+      {
+        id: "sofm",
+        name: "sofm",
+        alias: "lê quang duy",
+        region: "vn",
+        topic: "lol",
+        category: "league of legends / pro",
+        primary: "youtube",
+        followers: 1430000,
+        followerUnit: "subs",
+        streamsPerMonth: 14,
+        platforms: {
+          youtube: "https://www.youtube.com/@sofm_lmht/live",
+          twitch: "https://www.twitch.tv/sofm"
+        },
+        ytHandle: "@sofm_lmht",
+        twitchUser: "sofm"
+      },
+      {
+        id: "xemesis",
+        name: "xemesis",
+        alias: "nghiêm anh hiếu",
+        region: "vn",
+        topic: "variety",
+        category: "irl / vlog / rare stream",
+        primary: "youtube",
+        followers: 1200000,
+        followerUnit: "subs",
+        streamsPerMonth: 1,
+        platforms: { youtube: "https://www.youtube.com/@Xemesis/live" },
+        ytHandle: "@Xemesis"
+      },
+      {
+        id: "viruss",
+        name: "viruss",
+        alias: "đặng tiến hoàng",
+        region: "vn",
+        topic: "variety",
+        category: "reaction / music / talk",
+        primary: "youtube",
+        followers: 880000,
+        followerUnit: "subs",
+        streamsPerMonth: 4,
+        platforms: { youtube: "https://www.youtube.com/@virussreaction/live" },
+        ytHandle: "@virussreaction"
+      },
+      {
+        id: "nhism",
+        name: "nhism",
+        alias: "trần thái linh",
+        region: "vn",
+        topic: "fps",
+        category: "gta v / pubg / refund",
+        primary: "youtube",
+        followers: 838000,
+        followerUnit: "subs",
+        streamsPerMonth: 20,
+        platforms: { youtube: "https://www.youtube.com/@Nhism/live" },
+        ytHandle: "@Nhism"
+      },
+      {
+        id: "dev-nguyen",
+        name: "dev nguyen",
+        alias: "devnguyenx",
+        region: "vn",
+        topic: "variety",
+        category: "gta v / horror / refund",
+        primary: "youtube",
+        followers: 815000,
+        followerUnit: "subs",
+        streamsPerMonth: 20,
+        platforms: { youtube: "https://www.youtube.com/@devnguyenx/live" },
+        ytHandle: "@devnguyenx"
+      },
+      {
+        id: "sang-traan",
+        name: "sang traan",
+        alias: "sangtraan",
+        region: "vn",
+        topic: "valorant",
+        category: "valorant vn / fps",
+        primary: "youtube",
+        followers: 795000,
+        followerUnit: "subs",
+        streamsPerMonth: 18,
+        platforms: { youtube: "https://www.youtube.com/@sangtraan/live" },
+        ytHandle: "@sangtraan"
+      },
+      {
+        id: "qnt",
+        name: "qnt",
+        alias: "quang ngọc trinh",
+        region: "vn",
+        topic: "variety",
+        category: "fc online / react / refund",
+        primary: "youtube",
+        followers: 682000,
+        followerUnit: "subs",
+        streamsPerMonth: 18,
+        platforms: { youtube: "https://www.youtube.com/@qntchillnfree/live" },
+        ytHandle: "@qntchillnfree"
+      },
+      {
+        id: "hoang-luan",
+        name: "hoàng luân",
+        alias: "pelu",
+        region: "vn",
+        topic: "lol",
+        category: "lol vn / co-stream",
+        primary: "youtube",
+        followers: 672000,
+        followerUnit: "subs",
+        streamsPerMonth: 20,
+        platforms: { youtube: "https://www.youtube.com/@hoangluanblv/live" },
+        ytHandle: "@hoangluanblv"
+      },
+      {
+        id: "levi",
+        name: "levi",
+        alias: "đỗ duy khánh",
+        region: "vn",
+        topic: "lol",
+        category: "lol vn / pro",
+        primary: "youtube",
+        followers: 667000,
+        followerUnit: "subs",
+        streamsPerMonth: 16,
+        platforms: {
+          youtube: "https://www.youtube.com/@Levi97/live",
+          twitch: "https://www.twitch.tv/lollevi97"
+        },
+        ytHandle: "@Levi97",
+        twitchUser: "lollevi97"
+      },
+      {
+        id: "bomman",
+        name: "bomman",
+        alias: "mai nam hải",
+        region: "vn",
+        topic: "fps",
+        category: "cs2 / talkshow / 500bros",
+        primary: "youtube",
+        followers: 614000,
+        followerUnit: "subs",
+        streamsPerMonth: 22,
+        platforms: { youtube: "https://www.youtube.com/@Bomman/live" },
+        ytHandle: "@Bomman"
+      },
+      {
+        id: "chip-gaming",
+        name: "chip gaming",
+        alias: "dj chip",
+        region: "vn",
+        topic: "fps",
+        category: "pubg / survival / 500bros",
+        primary: "youtube",
+        followers: 597000,
+        followerUnit: "subs",
+        streamsPerMonth: 18,
+        platforms: {
+          youtube: "https://www.youtube.com/@ChipGaming86/live",
+          tiktok: "https://www.tiktok.com/@dj.chip"
+        },
+        ytHandle: "@ChipGaming86",
+        tiktokUser: "dj.chip"
+      },
+      {
+        id: "thay-giao-ba",
+        name: "thầy giáo ba",
+        alias: "ba rọi béo",
+        region: "vn",
+        topic: "lol",
+        category: "lol vn / tft / sbtc",
+        primary: "youtube",
+        followers: 482000,
+        followerUnit: "subs",
+        streamsPerMonth: 25,
+        platforms: {
+          youtube: "https://www.youtube.com/@thaygiaoba2602/live",
+          nimo: "https://www.nimo.tv/thaygiaoba",
+          facebook: "https://www.facebook.com/thaygiaobareal"
+        },
+        ytHandle: "@thaygiaoba2602"
+      },
+      {
+        id: "lai-bang",
+        name: "lai bâng",
+        alias: "bangiusix",
+        region: "vn",
+        topic: "variety",
+        category: "aog / tiktok live / mobile",
+        primary: "tiktok",
+        followers: 380000,
+        followerUnit: "followers",
+        streamsPerMonth: 19,
+        platforms: {
+          tiktok: "https://www.tiktok.com/@bangiusix",
+          youtube: "https://www.youtube.com/@laibang8222/live"
+        },
+        tiktokUser: "bangiusix",
+        ytHandle: "@laibang8222"
+      },
+      {
+        id: "himass",
+        name: "himass",
+        alias: "lã phương tiến đạt",
+        region: "vn",
+        topic: "fps",
+        category: "pubg pc / world mvp",
+        primary: "youtube",
+        followers: 315000,
+        followerUnit: "subs",
+        streamsPerMonth: 14,
+        platforms: { youtube: "https://www.youtube.com/@himass6999/live" },
+        ytHandle: "@himass6999"
+      },
+      {
+        id: "theanh96",
+        name: "theanh96",
+        alias: "theanh960",
+        region: "vn",
+        topic: "valorant",
+        category: "valorant vn / fps",
+        primary: "youtube",
+        followers: 287000,
+        followerUnit: "subs",
+        streamsPerMonth: 18,
+        platforms: { youtube: "https://www.youtube.com/@TheAnh960/live" },
+        ytHandle: "@TheAnh960"
+      },
+      {
+        id: "mimosa-chu",
+        name: "mimosa chu",
+        alias: "mimosahaha",
+        region: "vn",
+        topic: "lol",
+        category: "dota 2 / tft / talkshow",
+        primary: "youtube",
+        followers: 281000,
+        followerUnit: "subs",
+        streamsPerMonth: 16,
+        platforms: {
+          youtube: "https://www.youtube.com/@MimosaChu/live",
+          tiktok: "https://www.tiktok.com/@mimosahahaa"
+        },
+        ytHandle: "@MimosaChu",
+        tiktokUser: "mimosahahaa"
+      },
+      {
+        id: "valorant-vn",
+        name: "valorant vietnam",
+        alias: "vct vietnam",
+        region: "vn",
+        topic: "valorant",
+        category: "valorant vn official / esports",
+        primary: "youtube",
+        followers: 133000,
+        followerUnit: "subs",
+        streamsPerMonth: 12,
+        platforms: { youtube: "https://www.youtube.com/@VALORANTvn/live" },
+        ytHandle: "@VALORANTvn"
+      },
+      {
+        id: "brim-canh-cut",
+        name: "brim cánh cụt",
+        alias: "brimstone lineups",
+        region: "vn",
+        topic: "valorant",
+        category: "valorant vn / brimstone",
+        primary: "youtube",
+        followers: 112000,
+        followerUnit: "subs",
+        streamsPerMonth: 18,
+        platforms: {
+          youtube: "https://www.youtube.com/@BrimCanhCut/live",
+          tiktok: "https://www.tiktok.com/@brimcanhcut"
+        },
+        ytHandle: "@BrimCanhCut",
+        tiktokUser: "brimcanhcut"
+      },
+      {
+        id: "vcs-lmht",
+        name: "vcs lmht",
+        alias: "lol vietnam",
+        region: "vn",
+        topic: "lol",
+        category: "lol vn official / esports",
+        primary: "youtube",
+        followers: 72100,
+        followerUnit: "subs",
+        streamsPerMonth: 14,
+        platforms: { youtube: "https://www.youtube.com/@vcslmht/live" },
+        ytHandle: "@vcslmht"
+      },
+      {
+        id: "blv-tumi",
+        name: "blv tumi",
+        alias: "500bros tumi",
+        region: "vn",
+        topic: "valorant",
+        category: "valorant vn / vct caster",
+        primary: "youtube",
+        followers: 23900,
+        followerUnit: "subs",
+        streamsPerMonth: 18,
+        platforms: {
+          youtube: "https://www.youtube.com/@tumiii/live",
+          tiktok: "https://www.tiktok.com/@500tumi"
+        },
+        ytHandle: "@tumiii",
+        tiktokUser: "500tumi"
+      },
+      {
+        id: "gosu-zone",
+        name: "gosu zone",
+        alias: "gosuzone official",
+        region: "vn",
+        topic: "variety",
+        category: "pc build / tech / gaming",
+        primary: "youtube",
+        followers: 20500,
+        followerUnit: "subs",
+        streamsPerMonth: 4,
+        platforms: { youtube: "https://www.youtube.com/@GosuZoneOfficial/live" },
+        ytHandle: "@GosuZoneOfficial"
+      },
+      {
+        id: "ig-gin",
+        name: "ig gin",
+        alias: "ginct",
+        region: "vn",
+        topic: "valorant",
+        category: "valorant vn / ranked",
+        primary: "youtube",
+        followers: 12700,
+        followerUnit: "subs",
+        streamsPerMonth: 16,
+        platforms: { youtube: "https://www.youtube.com/@ginct1/live" },
+        ytHandle: "@ginct1"
+      },
+      {
+        id: "chess-chat",
+        name: "chess chất",
+        alias: "choichesschat",
+        region: "vn",
+        topic: "chess",
+        category: "chess vn / vlog / show",
+        primary: "youtube",
+        followers: 5900,
+        followerUnit: "subs",
+        streamsPerMonth: 5,
+        platforms: {
+          youtube: "https://www.youtube.com/@chesschat_official/live",
+          tiktok: "https://www.tiktok.com/@choichesschat"
+        },
+        ytHandle: "@chesschat_official",
+        tiktokUser: "choichesschat"
+      },
+
+      // ── GLOBAL / INTERNATIONAL & MULTI-PLATFORM ──
+      {
+        id: "ishowspeed",
+        name: "ishowspeed",
+        alias: "darren watkins jr.",
+        region: "global",
+        topic: "variety",
+        category: "irl / football / variety",
+        primary: "youtube",
+        followers: 63500000,
+        followerUnit: "subs",
+        streamsPerMonth: 22,
+        platforms: { youtube: "https://www.youtube.com/@IShowSpeed/live" },
+        ytHandle: "@IShowSpeed"
+      },
+      {
+        id: "kai-cenat",
+        name: "kai cenat",
+        alias: "kaicenat",
+        region: "global",
+        topic: "variety",
+        category: "just chatting / events",
+        primary: "twitch",
+        followers: 22100000,
+        followerUnit: "followers",
+        streamsPerMonth: 24,
+        platforms: {
+          twitch: "https://www.twitch.tv/kaicenat",
+          youtube: "https://www.youtube.com/@KaiCenat/live"
+        },
+        twitchUser: "kaicenat",
+        ytHandle: "@KaiCenat"
+      },
+      {
+        id: "valorant-intl",
+        name: "valorant",
+        alias: "valorant global",
+        region: "global",
+        topic: "valorant",
+        category: "valorant intl official / vct",
+        primary: "twitch",
+        followers: 20700000,
+        followerUnit: "followers",
+        streamsPerMonth: 12,
+        platforms: {
+          twitch: "https://www.twitch.tv/valorant",
+          youtube: "https://www.youtube.com/@valorant/live"
+        },
+        twitchUser: "valorant",
+        ytHandle: "@valorant"
+      },
+      {
+        id: "ibai",
+        name: "ibai",
+        alias: "ibai llanos",
+        region: "global",
+        topic: "variety",
+        category: "events / football / talk",
+        primary: "twitch",
+        followers: 20300000,
+        followerUnit: "followers",
+        streamsPerMonth: 18,
+        platforms: {
+          twitch: "https://www.twitch.tv/ibai",
+          youtube: "https://www.youtube.com/@IbaiLlanos/live"
+        },
+        twitchUser: "ibai",
+        ytHandle: "@IbaiLlanos"
+      },
+      {
+        id: "ninja",
+        name: "ninja",
+        alias: "tyler blevins",
+        region: "global",
+        topic: "fps",
+        category: "fortnite / fps / variety",
+        primary: "twitch",
+        followers: 19200000,
+        followerUnit: "followers",
+        streamsPerMonth: 8,
+        platforms: {
+          twitch: "https://www.twitch.tv/ninja",
+          kick: "https://kick.com/ninja",
+          youtube: "https://www.youtube.com/@Ninja/live"
+        },
+        twitchUser: "ninja",
+        ytHandle: "@Ninja"
+      },
+      {
+        id: "lpl-bilibili",
+        name: "lpl official",
+        alias: "英雄联盟赛事",
+        region: "global",
+        topic: "lol",
+        category: "lol china / bilibili esports",
+        primary: "bilibili",
+        followers: 17400000,
+        followerUnit: "followers",
+        streamsPerMonth: 24,
+        platforms: { bilibili: "https://live.bilibili.com/6" }
+      },
+      {
+        id: "auronplay",
+        name: "auronplay",
+        alias: "raúl álvarez",
+        region: "global",
+        topic: "variety",
+        category: "just chatting / minecraft",
+        primary: "twitch",
+        followers: 17200000,
+        followerUnit: "followers",
+        streamsPerMonth: 16,
+        platforms: {
+          twitch: "https://www.twitch.tv/auronplay",
+          youtube: "https://www.youtube.com/@AuronPlay/live"
+        },
+        twitchUser: "auronplay",
+        ytHandle: "@AuronPlay"
+      },
+      {
+        id: "xqc",
+        name: "xqc",
+        alias: "félix lengyel",
+        region: "global",
+        topic: "variety",
+        category: "variety / react / kick",
+        primary: "twitch",
+        followers: 12600000,
+        followerUnit: "followers",
+        streamsPerMonth: 28,
+        platforms: {
+          twitch: "https://www.twitch.tv/xqc",
+          kick: "https://kick.com/xqc"
+        },
+        twitchUser: "xqc"
+      },
+      {
+        id: "jynxzi",
+        name: "jynxzi",
+        alias: "nicholas stewart",
+        region: "global",
+        topic: "fps",
+        category: "rainbow six / fps",
+        primary: "twitch",
+        followers: 11800000,
+        followerUnit: "followers",
+        streamsPerMonth: 26,
+        platforms: { twitch: "https://www.twitch.tv/jynxzi" },
+        twitchUser: "jynxzi"
+      },
+      {
+        id: "shroud",
+        name: "shroud",
+        alias: "michael grzesiek",
+        region: "global",
+        topic: "fps",
+        category: "fps / valorant / tactical",
+        primary: "twitch",
+        followers: 11200000,
+        followerUnit: "followers",
+        streamsPerMonth: 14,
+        platforms: {
+          twitch: "https://www.twitch.tv/shroud",
+          youtube: "https://www.youtube.com/@shroud/live"
+        },
+        twitchUser: "shroud",
+        ytHandle: "@shroud"
+      },
+      {
+        id: "caseoh",
+        name: "caseoh",
+        alias: "caseoh_",
+        region: "global",
+        topic: "variety",
+        category: "indie horror / variety",
+        primary: "twitch",
+        followers: 9400000,
+        followerUnit: "followers",
+        streamsPerMonth: 26,
+        platforms: { twitch: "https://www.twitch.tv/caseoh_" },
+        twitchUser: "caseoh_"
+      },
+      {
+        id: "lol-esports",
+        name: "lol esports",
+        alias: "riot games",
+        region: "global",
+        topic: "lol",
+        category: "lol intl official / worlds",
+        primary: "twitch",
+        followers: 7420000,
+        followerUnit: "followers",
+        streamsPerMonth: 18,
+        platforms: {
+          twitch: "https://www.twitch.tv/riotgames",
+          youtube: "https://www.youtube.com/@lolesports/live"
+        },
+        twitchUser: "riotgames",
+        ytHandle: "@lolesports"
+      },
+      {
+        id: "westcol",
+        name: "westcol",
+        alias: "luis villa",
+        region: "global",
+        topic: "variety",
+        category: "kick #1 / irl / minecraft",
+        primary: "kick",
+        followers: 5600000,
+        followerUnit: "followers",
+        streamsPerMonth: 24,
+        platforms: { kick: "https://kick.com/westcol" },
+        kickUser: "westcol"
+      },
+      {
+        id: "tyler1",
+        name: "tyler1",
+        alias: "loltyler1",
+        region: "global",
+        topic: "lol",
+        category: "lol intl / variety",
+        primary: "twitch",
+        followers: 5510000,
+        followerUnit: "followers",
+        streamsPerMonth: 24,
+        platforms: { twitch: "https://www.twitch.tv/loltyler1" },
+        twitchUser: "loltyler1"
+      },
+      {
+        id: "tenz",
+        name: "tenz",
+        alias: "tyson ngo",
+        region: "global",
+        topic: "valorant",
+        category: "valorant intl / fps",
+        primary: "twitch",
+        followers: 4620000,
+        followerUnit: "followers",
+        streamsPerMonth: 16,
+        platforms: { twitch: "https://www.twitch.tv/tenz" },
+        twitchUser: "tenz"
+      },
+      {
+        id: "faker",
+        name: "faker",
+        alias: "lee sang-hyeok",
+        region: "global",
+        topic: "lol",
+        category: "lol intl / t1 / soop",
+        primary: "twitch",
+        followers: 3850000,
+        followerUnit: "followers",
+        streamsPerMonth: 5,
+        platforms: {
+          twitch: "https://www.twitch.tv/faker",
+          soop: "https://www.sooplive.com/leesh2148",
+          youtube: "https://www.youtube.com/@T1_Faker/live"
+        },
+        twitchUser: "faker",
+        ytHandle: "@T1_Faker"
+      },
+      {
+        id: "uzi-bilibili",
+        name: "uzi",
+        alias: "jian zi-hao",
+        region: "global",
+        topic: "lol",
+        category: "lol china / bilibili",
+        primary: "bilibili",
+        followers: 3800000,
+        followerUnit: "followers",
+        streamsPerMonth: 14,
+        platforms: { bilibili: "https://live.bilibili.com/555" }
+      },
+      {
+        id: "asmongold",
+        name: "asmongold",
+        alias: "zackrawrr",
+        region: "global",
+        topic: "variety",
+        category: "react / mmo / variety",
+        primary: "twitch",
+        followers: 3520000,
+        followerUnit: "followers",
+        streamsPerMonth: 26,
+        platforms: {
+          twitch: "https://www.twitch.tv/zackrawrr",
+          youtube: "https://www.youtube.com/@asmontv/live"
+        },
+        twitchUser: "zackrawrr",
+        ytHandle: "@asmontv"
+      },
+      {
+        id: "adin-ross",
+        name: "adin ross",
+        alias: "adinross",
+        region: "global",
+        topic: "variety",
+        category: "kick / irl / just chatting",
+        primary: "kick",
+        followers: 3450000,
+        followerUnit: "followers",
+        streamsPerMonth: 20,
+        platforms: { kick: "https://kick.com/adinross" },
+        kickUser: "adinross"
+      },
+      {
+        id: "tarik",
+        name: "tarik",
+        alias: "tarik celik",
+        region: "global",
+        topic: "valorant",
+        category: "valorant intl / vct watchparty",
+        primary: "twitch",
+        followers: 3300000,
+        followerUnit: "followers",
+        streamsPerMonth: 24,
+        platforms: { twitch: "https://www.twitch.tv/tarik" },
+        twitchUser: "tarik"
+      },
+      {
+        id: "kyedae",
+        name: "kyedae",
+        alias: "kyedae shymko",
+        region: "global",
+        topic: "valorant",
+        category: "valorant intl / variety",
+        primary: "twitch",
+        followers: 2990000,
+        followerUnit: "followers",
+        streamsPerMonth: 14,
+        platforms: { twitch: "https://www.twitch.tv/kyedae" },
+        twitchUser: "kyedae"
+      },
+      {
+        id: "chess-com",
+        name: "chess.com",
+        alias: "chess",
+        region: "global",
+        topic: "chess",
+        category: "chess intl / tournaments",
+        primary: "twitch",
+        followers: 2700000,
+        followerUnit: "followers",
+        streamsPerMonth: 26,
+        platforms: {
+          twitch: "https://www.twitch.tv/chess",
+          youtube: "https://www.youtube.com/@chess/live"
+        },
+        twitchUser: "chess",
+        ytHandle: "@chess"
+      },
+      {
+        id: "caedrel",
+        name: "caedrel",
+        alias: "marc lamont",
+        region: "global",
+        topic: "lol",
+        category: "lol intl / co-stream",
+        primary: "twitch",
+        followers: 1810000,
+        followerUnit: "followers",
+        streamsPerMonth: 25,
+        platforms: {
+          twitch: "https://www.twitch.tv/caedrel",
+          youtube: "https://www.youtube.com/@Caedrel/live"
+        },
+        twitchUser: "caedrel",
+        ytHandle: "@Caedrel"
+      },
+      {
+        id: "t1-official",
+        name: "t1",
+        alias: "skt t1",
+        region: "global",
+        topic: "lol",
+        category: "lol intl / t1 esports",
+        primary: "youtube",
+        followers: 1790000,
+        followerUnit: "subs",
+        streamsPerMonth: 4,
+        platforms: { youtube: "https://www.youtube.com/@SKTT1/live" },
+        ytHandle: "@SKTT1"
+      },
+      {
+        id: "thebausffs",
+        name: "thebausffs",
+        alias: "simon hofseth",
+        region: "global",
+        topic: "lol",
+        category: "lol intl / sion / lr",
+        primary: "twitch",
+        followers: 1660000,
+        followerUnit: "followers",
+        streamsPerMonth: 24,
+        platforms: { twitch: "https://www.twitch.tv/thebausffs" },
+        twitchUser: "thebausffs"
+      },
+      {
+        id: "s0m",
+        name: "s0m",
+        alias: "sam oh",
+        region: "global",
+        topic: "valorant",
+        category: "valorant intl / nrg",
+        primary: "twitch",
+        followers: 1360000,
+        followerUnit: "followers",
+        streamsPerMonth: 20,
+        platforms: { twitch: "https://www.twitch.tv/s0mcs" },
+        twitchUser: "s0mcs"
+      },
+      {
+        id: "lck-global",
+        name: "lck global",
+        alias: "lck / chzzk",
+        region: "global",
+        topic: "lol",
+        category: "lol intl / lck official",
+        primary: "youtube",
+        followers: 851000,
+        followerUnit: "subs",
+        streamsPerMonth: 20,
+        platforms: {
+          youtube: "https://www.youtube.com/@LCKglobal/live",
+          chzzk: "https://chzzk.naver.com"
+        },
+        ytHandle: "@LCKglobal"
+      },
+      {
+        id: "fns",
+        name: "fns",
+        alias: "pujan mehta",
+        region: "global",
+        topic: "valorant",
+        category: "valorant intl / watchparty",
+        primary: "twitch",
+        followers: 606000,
+        followerUnit: "followers",
+        streamsPerMonth: 22,
+        platforms: { twitch: "https://www.twitch.tv/GOFNS" },
+        twitchUser: "GOFNS"
+      }
+    ];
+
+    const STRINGS = {
+      en: {
+        home: "← home",
+        sync: "↻ sync live",
+        syncing: "↻ syncing...",
+        addBtn: "+ add",
+        closeAdd: "✕ close",
+        langBtn: "🇻🇳 vietnamese",
+        themeToDark: "🌙 dark",
+        themeToLight: "☀️ light",
+        pageTitle: "streamer radar",
+        pageSub: "track vietnam & global streamers — live on top, lazy pushed down, 1-click watch.",
+        statTotal: "tracked",
+        statLive: "live now",
+        statFav: "favourites",
+        statReach: "view reach",
+        addTitle: "track custom streamer (saved in your browser)",
+        addSubmit: "add",
+        tabAll: "all",
+        tabVn: "vietnam",
+        tabGlobal: "global",
+        tabFav: "★ favourites",
+        tabLive: "● live",
+        tabLazy: "💤 lazy",
+        searchPlaceholder: "search name, game, or handle...",
+        allTopics: "all topics",
+        topicValorant: "valorant",
+        topicLol: "league of legends",
+        topicChess: "chess",
+        topicFps: "pubg / fps",
+        topicVariety: "variety / irl",
+        allPlatforms: "all platforms",
+        sortRadar: "radar: live top · lazy bottom",
+        sortRank: "sort: rank (followers)",
+        sortStreams: "sort: streams / month",
+        sortFav: "sort: favourites first",
+        sortName: "sort: name (a-z)",
+        live: "live",
+        off: "off",
+        checking: "checking",
+        watchLive: "watch live ↗",
+        watchStream: "open stream ↗",
+        checkCard: "check",
+        favAdd: "add to favourites",
+        favRemove: "remove from favourites",
+        removeCustom: "remove",
+        subs: "subs",
+        followers: "followers",
+        streamsMo: "streams/mo",
+        tierActive: "active",
+        tierRegular: "regular",
+        tierLazy: "lazy",
+        custom: "custom",
+        syncedBadge: "synced",
+        emptyFav: "no favourites pinned yet — tap ☆ on any streamer card to track them here.",
+        emptyLive: "no tracked streamers are currently detected live. click ↻ sync live to re-check.",
+        emptySearch: "no streamers match your current filters.",
+        syncReady: "twitch auto-synced · live first, lazy at bottom",
+        syncProgress: (done, total) => `checking live status (${done}/${total})...`,
+        syncDone: (time, liveCount) => `synced at ${time} · ${liveCount} live`,
+        footerNote: "twitch status, avatars & followers auto-sync via decapi. yt/kick/tiktok avatars via unavatar."
+      },
+      vi: {
+        home: "← trang chủ",
+        sync: "↻ kiểm tra live",
+        syncing: "↻ đang kiểm tra...",
+        addBtn: "+ thêm kênh",
+        closeAdd: "✕ đóng",
+        langBtn: "🇬🇧 english",
+        themeToDark: "🌙 tối",
+        themeToLight: "☀️ sáng",
+        pageTitle: "streamer radar",
+        pageSub: "theo dõi streamer vn & quốc tế — live lên đầu, lười stream tụt xuống cuối.",
+        statTotal: "đang theo dõi",
+        statLive: "đang live",
+        statFav: "yêu thích",
+        statReach: "tổng follow",
+        addTitle: "thêm streamer riêng (lưu trên trình duyệt)",
+        addSubmit: "thêm",
+        tabAll: "tất cả",
+        tabVn: "việt nam",
+        tabGlobal: "quốc tế",
+        tabFav: "★ yêu thích",
+        tabLive: "● đang live",
+        tabLazy: "💤 lười stream",
+        searchPlaceholder: "tìm tên, game hoặc handle...",
+        allTopics: "mọi chủ đề",
+        topicValorant: "valorant",
+        topicLol: "liên minh (lol)",
+        topicChess: "cờ vua (chess)",
+        topicFps: "pubg / bắn súng",
+        topicVariety: "tổng hợp / irl",
+        allPlatforms: "mọi nền tảng",
+        sortRadar: "radar: live đầu · lười cuối",
+        sortRank: "xếp hạng (follow)",
+        sortStreams: "số buổi / tháng",
+        sortFav: "ưu tiên yêu thích",
+        sortName: "tên (a-z)",
+        live: "live",
+        off: "off",
+        checking: "đang check",
+        watchLive: "xem live ngay ↗",
+        watchStream: "mở kênh stream ↗",
+        checkCard: "check",
+        favAdd: "thêm vào yêu thích",
+        favRemove: "bỏ yêu thích",
+        removeCustom: "xóa",
+        subs: "sub",
+        followers: "follow",
+        streamsMo: "buổi/tháng",
+        tierActive: "chăm",
+        tierRegular: "đều",
+        tierLazy: "lười",
+        custom: "tự thêm",
+        syncedBadge: "đã đồng bộ",
+        emptyFav: "chưa có streamer yêu thích — bấm ☆ ở góc thẻ để ghim vào đây.",
+        emptyLive: "chưa phát hiện kênh nào đang live. bấm ↻ kiểm tra live để quét lại.",
+        emptySearch: "không tìm thấy streamer phù hợp bộ lọc.",
+        syncReady: "twitch tự động đồng bộ · live lên đầu, lười xuống cuối",
+        syncProgress: (done, total) => `đang quét trạng thái (${done}/${total})...`,
+        syncDone: (time, liveCount) => `cập nhật lúc ${time} · ${liveCount} đang live`,
+        footerNote: "twitch tự cập nhật live, avatar & follow qua decapi. avatar yt/kick/tiktok qua unavatar."
+      }
+    };
+
+    const STORAGE_FAVS = "vincent_streamer_favs_v1";
+    const STORAGE_CUSTOM = "vincent_streamer_custom_v1";
+    const STORAGE_THEME = "vincent_streamer_theme_v1";
+    const STORAGE_LANG = "vincent_streamer_lang_v1";
+    const STORAGE_AVATARS = "vincent_streamer_avatars_v1";
+
+    const LAZY_THRESHOLD = 5; // <= 5 streams/month is considered lazy and pushed toward bottom
+
+    const state = {
+      lang: localStorage.getItem(STORAGE_LANG) || "en",
+      theme: localStorage.getItem(STORAGE_THEME) || "light",
+      tab: "all",       // all | vn | global | fav | live | lazy
+      topic: "all",     // all | valorant | lol | chess | fps | variety
+      platform: "all",  // all | youtube | twitch | kick | tiktok | bilibili | nimo | soop | chzzk
+      sort: "radar",    // radar | rank | streams | fav | name
+      search: "",
+      favourites: new Set(JSON.parse(localStorage.getItem(STORAGE_FAVS) || "[]")),
+      customStreamers: JSON.parse(localStorage.getItem(STORAGE_CUSTOM) || "[]"),
+      avatarCache: JSON.parse(localStorage.getItem(STORAGE_AVATARS) || "{}"),
+      liveMap: {},
+      liveFollowers: {},
+      isSyncing: false,
+      syncStatusText: ""
+    };
+
+    const el = (id) => document.getElementById(id);
+    const t = () => STRINGS[state.lang];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatCompact(n) {
+      if (n === null || n === undefined || isNaN(n)) return "—";
+      if (n >= 1_000_000) return (n / 1_000_000).toFixed(n >= 10_000_000 ? 1 : 2).replace(/\.0+$/, "") + "m";
+      if (n >= 1_000) return (n / 1_000).toFixed(n >= 100_000 ? 0 : 1).replace(/\.0$/, "") + "k";
+      return String(n);
+    }
+
+    function formatExact(n) {
+      if (!n || isNaN(n)) return "—";
+      return Number(n).toLocaleString("en-US");
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "?";
+      if (parts.length === 1) return parts[0].slice(0, 2);
+      return parts[0][0] + parts[parts.length - 1][0];
+    }
+
+    function getAvatarUrl(s) {
+      if (state.avatarCache[s.id] && state.avatarCache[s.id].url) {
+        return state.avatarCache[s.id].url;
+      }
+      if (s.ytHandle) {
+        const clean = s.ytHandle.replace(/^@/, "");
+        return `https://unavatar.io/youtube/${encodeURIComponent(clean)}`;
+      }
+      if (s.twitchUser) {
+        return `https://unavatar.io/twitch/${encodeURIComponent(s.twitchUser)}`;
+      }
+      if (s.kickUser) {
+        return `https://unavatar.io/kick/${encodeURIComponent(s.kickUser)}`;
+      }
+      if (s.tiktokUser) {
+        return `https://unavatar.io/tiktok/${encodeURIComponent(s.tiktokUser)}`;
+      }
+      return "";
+    }
+
+    function getActivityTier(spm) {
+      const n = Number(spm) || 0;
+      if (n <= LAZY_THRESHOLD) return "lazy";
+      if (n >= 16) return "active";
+      return "regular";
+    }
+
+    function getAllStreamers() {
+      const merged = [...BASE_STREAMERS, ...state.customStreamers];
+      return merged.map((s) => ({
+        ...s,
+        streamsPerMonth: s.streamsPerMonth ?? 12,
+        currentFollowers: state.liveFollowers[s.id] ?? s.followers
+      }));
+    }
+
+    function computeRankMap(list) {
+      const scoped = state.tab === "vn"
+        ? list.filter((s) => s.region === "vn")
+        : state.tab === "global"
+          ? list.filter((s) => s.region === "global")
+          : list;
+      const sorted = [...scoped].sort((a, b) => b.currentFollowers - a.currentFollowers);
+      const map = {};
+      sorted.forEach((s, idx) => {
+        map[s.id] = idx + 1;
+      });
+      list.forEach((s) => {
+        if (!map[s.id]) map[s.id] = 0;
+      });
+      return map;
+    }
+
+    function saveFavourites() {
+      localStorage.setItem(STORAGE_FAVS, JSON.stringify([...state.favourites]));
+    }
+
+    function saveCustom() {
+      localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(state.customStreamers));
+    }
+
+    function saveAvatars() {
+      localStorage.setItem(STORAGE_AVATARS, JSON.stringify(state.avatarCache));
+    }
+
+    function toggleFavourite(id) {
+      if (state.favourites.has(id)) {
+        state.favourites.delete(id);
+      } else {
+        state.favourites.add(id);
+      }
+      saveFavourites();
+      renderAll();
+    }
+
+    function removeCustomStreamer(id) {
+      state.customStreamers = state.customStreamers.filter((s) => s.id !== id);
+      state.favourites.delete(id);
+      saveCustom();
+      saveFavourites();
+      renderAll();
+    }
+
+    function getStatusInfo(id) {
+      return state.liveMap[id] || { status: "off", synced: false };
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function checkTwitchStreamer(s) {
+      if (!s.twitchUser) return;
+      const prev = state.liveMap[s.id] || {};
+      state.liveMap[s.id] = { ...prev, status: "checking" };
+      renderGridAndStats();
+
+      try {
+        const uptimePromise = fetchWithTimeout(`https://decapi.me/twitch/uptime/${encodeURIComponent(s.twitchUser)}`);
+        const followPromise = s.primary === "twitch"
+          ? fetchWithTimeout(`https://decapi.me/twitch/followcount/${encodeURIComponent(s.twitchUser)}`)
+          : Promise.resolve(null);
+
+        const cachedAv = state.avatarCache[s.id];
+        const needsAvatar = !cachedAv || (Date.now() - cachedAv.ts > 86400000);
+        const avatarPromise = needsAvatar
+          ? fetchWithTimeout(`https://decapi.me/twitch/avatar/${encodeURIComponent(s.twitchUser)}`)
+          : Promise.resolve(null);
+
+        const [upRes, folRes, avRes] = await Promise.all([uptimePromise, followPromise, avatarPromise]);
+
+        if (upRes.ok) {
+          const text = (await upRes.text()).trim();
+          const lower = text.toLowerCase();
+          const isOfflineOrErr = !text
+            || lower.includes("offline")
+            || lower.includes("not live")
+            || lower.includes("not exist")
+            || lower.includes("error")
+            || lower.includes("not found")
+            || lower.includes("unable")
+            || lower.startsWith("<");
+          const isLive = !isOfflineOrErr && /\d/.test(text);
+          state.liveMap[s.id] = {
+            status: isLive ? "live" : "off",
+            uptime: isLive ? text : "",
+            synced: true,
+            source: "twitch"
+          };
+        } else {
+          state.liveMap[s.id] = { status: "off", synced: false };
+        }
+
+        if (folRes && folRes.ok) {
+          const folText = (await folRes.text()).trim().replace(/,/g, "");
+          const parsed = parseInt(folText, 10);
+          if (!isNaN(parsed) && parsed > 0) {
+            state.liveFollowers[s.id] = parsed;
+          }
+        }
+
+        if (avRes && avRes.ok) {
+          const avUrl = (await avRes.text()).trim();
+          if (avUrl.startsWith("https://")) {
+            state.avatarCache[s.id] = { url: avUrl, ts: Date.now() };
+            saveAvatars();
+          }
+        }
+      } catch {
+        state.liveMap[s.id] = { status: prev.status === "live" ? "live" : "off", synced: false };
+      }
+      renderGridAndStats();
+    }
+
+    async function checkYoutubeStreamer(s) {
+      if (!s.ytHandle) return;
+      const prev = state.liveMap[s.id] || {};
+      if (prev.status === "live" && prev.source === "twitch") return;
+
+      state.liveMap[s.id] = { ...prev, status: "checking" };
+      renderGridAndStats();
+
+      try {
+        const target = `https://www.youtube.com/${s.ytHandle}/live`;
+        const proxy = `https://api.allorigins.win/get?url=${encodeURIComponent(target)}`;
+        const res = await fetchWithTimeout(proxy, {}, 10000);
+        if (!res.ok) throw new Error("proxy error");
+        const data = await res.json();
+        const html = data && data.contents ? data.contents : "";
+        const isLive = html.includes('"isLiveNow":true')
+          || (html.includes('rel="canonical" href="https://www.youtube.com/watch?v=') && html.includes('"isLive":true'));
+        state.liveMap[s.id] = {
+          status: isLive ? "live" : "off",
+          uptime: isLive ? "youtube live" : "",
+          synced: Boolean(html),
+          source: "youtube"
+        };
+      } catch {
+        state.liveMap[s.id] = { status: "off", synced: false };
+      }
+      renderGridAndStats();
+    }
+
+    async function runBatch(items, fn, concurrency = 4) {
+      let index = 0;
+      async function worker() {
+        while (index < items.length) {
+          const item = items[index++];
+          await fn(item);
+        }
+      }
+      const workers = Array.from({ length: Math.min(concurrency, items.length) }, worker);
+      await Promise.all(workers);
+    }
+
+    async function syncLive({ includeAllYoutube = false } = {}) {
+      if (state.isSyncing) return;
+      state.isSyncing = true;
+      renderStatic();
+
+      const all = getAllStreamers();
+      const twitchList = all.filter((s) => s.twitchUser);
+      const ytList = includeAllYoutube
+        ? all.filter((s) => s.ytHandle && s.primary === "youtube")
+        : all.filter((s) => s.ytHandle && s.primary === "youtube" && state.favourites.has(s.id)).slice(0, 5);
+
+      const totalTasks = twitchList.length + ytList.length;
+      let completed = 0;
+
+      const updateProgress = () => {
+        completed++;
+        state.syncStatusText = t().syncProgress(completed, totalTasks);
+        el("sync-status").textContent = state.syncStatusText;
+      };
+
+      await runBatch(twitchList, async (s) => {
+        await checkTwitchStreamer(s);
+        updateProgress();
+      }, 4);
+
+      if (ytList.length > 0) {
+        await runBatch(ytList, async (s) => {
+          await checkYoutubeStreamer(s);
+          updateProgress();
+        }, 2);
+      }
+
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const liveCount = getAllStreamers().filter((s) => getStatusInfo(s.id).status === "live").length;
+      state.isSyncing = false;
+      state.syncStatusText = t().syncDone(now, liveCount);
+      renderAll();
+    }
+
+    function radarScore(s) {
+      // Higher activity exponentially preserves rank; lower activity drifts down
+      const spm = s.streamsPerMonth || 0;
+      return (s.currentFollowers || 1) * Math.pow((spm + 0.5) / 20, 1.6);
+    }
+
+    function getFilteredStreamers() {
+      const all = getAllStreamers();
+      const rankMap = computeRankMap(all);
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = all.filter((s) => {
+        const info = getStatusInfo(s.id);
+        const tier = getActivityTier(s.streamsPerMonth);
+        if (state.tab === "vn" && s.region !== "vn") return false;
+        if (state.tab === "global" && s.region !== "global") return false;
+        if (state.tab === "fav" && !state.favourites.has(s.id)) return false;
+        if (state.tab === "live" && info.status !== "live") return false;
+        if (state.tab === "lazy" && tier !== "lazy") return false;
+        if (state.topic !== "all" && s.topic !== state.topic) return false;
+        if (state.platform !== "all" && !s.platforms[state.platform]) return false;
+
+        if (q) {
+          const hay = `${s.name} ${s.alias || ""} ${s.category || ""} ${s.topic || ""} ${Object.keys(s.platforms).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const aLive = getStatusInfo(a.id).status === "live" ? 1 : 0;
+        const bLive = getStatusInfo(b.id).status === "live" ? 1 : 0;
+        const aLazy = getActivityTier(a.streamsPerMonth) === "lazy" ? 1 : 0;
+        const bLazy = getActivityTier(b.streamsPerMonth) === "lazy" ? 1 : 0;
+        const aFav = state.favourites.has(a.id) ? 1 : 0;
+        const bFav = state.favourites.has(b.id) ? 1 : 0;
+
+        if (state.sort === "radar") {
+          // 1. Online/LIVE streamers always at the top
+          if (bLive !== aLive) return bLive - aLive;
+          // 2. Lazy streamers (<=5/mo) pushed below active/regular ones
+          if (aLazy !== bLazy) return aLazy - bLazy;
+          // 3. Within lazy tier, fewer streams/mo sinks even lower
+          if (aLazy && bLazy && b.streamsPerMonth !== a.streamsPerMonth) {
+            return b.streamsPerMonth - a.streamsPerMonth;
+          }
+          // 4. Activity-weighted follower score slowly drifts low-frequency streamers down
+          return radarScore(b) - radarScore(a);
+        }
+
+        if (state.sort === "streams") {
+          if (bLive !== aLive) return bLive - aLive;
+          if (b.streamsPerMonth !== a.streamsPerMonth) return b.streamsPerMonth - a.streamsPerMonth;
+          return b.currentFollowers - a.currentFollowers;
+        }
+
+        if (state.sort === "fav") {
+          if (bFav !== aFav) return bFav - aFav;
+          if (bLive !== aLive) return bLive - aLive;
+          if (aLazy !== bLazy) return aLazy - bLazy;
+          return b.currentFollowers - a.currentFollowers;
+        }
+
+        if (state.sort === "name") {
+          return a.name.localeCompare(b.name);
+        }
+
+        // "rank" — pure followers rank
+        return b.currentFollowers - a.currentFollowers;
+      });
+
+      return { filtered, rankMap, all };
+    }
+
+    function renderGridAndStats() {
+      const s = t();
+      const { filtered, rankMap, all } = getFilteredStreamers();
+
+      const liveTotal = all.filter((x) => getStatusInfo(x.id).status === "live").length;
+      const favTotal = all.filter((x) => state.favourites.has(x.id)).length;
+      const reachTotal = filtered.reduce((sum, x) => sum + (x.currentFollowers || 0), 0);
+
+      el("val-stat-total").textContent = String(all.length);
+      el("val-stat-live").textContent = String(liveTotal);
+      el("val-stat-fav").textContent = String(favTotal);
+      el("val-stat-reach").textContent = formatCompact(reachTotal);
+
+      const grid = el("streamer-grid");
+
+      if (filtered.length === 0) {
+        let msg = s.emptySearch;
+        if (state.tab === "fav" && favTotal === 0) msg = s.emptyFav;
+        else if (state.tab === "live" && liveTotal === 0) msg = s.emptyLive;
+        grid.innerHTML = `<div class="empty-state">${escapeHtml(msg)}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const info = getStatusInfo(item.id);
+        const isLive = info.status === "live";
+        const isChecking = info.status === "checking";
+        const isFav = state.favourites.has(item.id);
+        const tier = getActivityTier(item.streamsPerMonth);
+        const isLazy = tier === "lazy";
+
+        const rankNum = rankMap[item.id] || 0;
+        const rankText = `#${String(rankNum).padStart(2, "0")}`;
+        const primaryUrl = item.platforms[item.primary] || Object.values(item.platforms)[0];
+        const canCheck = Boolean(item.twitchUser || item.ytHandle);
+
+        const statusClass = isLive ? "live" : isChecking ? "checking" : "off";
+        const statusText = isLive ? s.live : isChecking ? s.checking : s.off;
+        const unitLabel = item.followerUnit === "subs" ? s.subs : s.followers;
+        const tierLabel = tier === "lazy" ? s.tierLazy : tier === "active" ? s.tierActive : s.tierRegular;
+
+        const avatarUrl = getAvatarUrl(item);
+        const initials = getInitials(item.name);
+
+        const platformsHtml = Object.entries(item.platforms).map(([plat, url]) => {
+          const isPrim = plat === item.primary;
+          return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="platform-pill${isPrim ? " is-primary" : ""}">${escapeHtml(plat)} ↗</a>`;
+        }).join("");
+
+        return `
+          <article class="card${isLive ? " is-live" : ""}${isLazy && !isLive ? " is-lazy" : ""}" data-id="${escapeHtml(item.id)}">
+            <div class="card-top">
+              <div class="card-badges-left">
+                <span class="rank-badge">${rankText}</span>
+                <span class="region-badge">${item.region === "vn" ? "vn" : "global"}</span>
+                ${isLazy ? `<span class="lazy-badge">💤 ${escapeHtml(s.tierLazy)}</span>` : ""}
+                ${item.isCustom ? `<span class="region-badge">${escapeHtml(s.custom)}</span>` : ""}
+              </div>
+              <div class="status-group">
+                <span class="status-badge ${statusClass}">
+                  <span class="dot"></span>${escapeHtml(statusText)}
+                </span>
+                ${canCheck ? `<button type="button" class="mini-check-btn" data-action="check" title="check live">↻</button>` : ""}
+                <button type="button" class="fav-btn${isFav ? " active" : ""}" data-action="fav" aria-label="${escapeHtml(isFav ? s.favRemove : s.favAdd)}" title="${escapeHtml(isFav ? s.favRemove : s.favAdd)}">${isFav ? "★" : "☆"}</button>
+                ${item.isCustom ? `<button type="button" class="remove-custom-btn" data-action="remove" title="${escapeHtml(s.removeCustom)}">✕</button>` : ""}
+              </div>
+            </div>
+
+            <div class="card-identity">
+              <div class="avatar-box">
+                <span class="avatar-initials">${escapeHtml(initials)}</span>
+                ${avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
+              </div>
+              <div class="identity-text">
+                <div class="streamer-name">${escapeHtml(item.name)}</div>
+                <div class="streamer-meta">${escapeHtml(item.alias ? `${item.alias} · ${item.category}` : item.category)}</div>
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-cell" title="${escapeHtml(formatExact(item.currentFollowers))} ${escapeHtml(unitLabel)}">
+                <span class="metric-val">${escapeHtml(formatCompact(item.currentFollowers))}</span>
+                <span class="metric-lbl">${escapeHtml(unitLabel)}${info.synced && item.primary === "twitch" ? ` · ${escapeHtml(s.syncedBadge)}` : ""}</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-val">${item.streamsPerMonth}/mo</span>
+                <span class="metric-lbl">${escapeHtml(s.streamsMo)} · ${escapeHtml(tierLabel)}</span>
+              </div>
+            </div>
+
+            ${isLive && info.uptime ? `<div class="uptime-note">● ${escapeHtml(info.uptime)}</div>` : ""}
+
+            <div class="platforms-row">${platformsHtml}</div>
+
+            <div class="card-actions">
+              <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="watch-btn">
+                ${escapeHtml(isLive ? s.watchLive : s.watchStream)}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderStatic() {
+      const s = t();
+      document.documentElement.lang = state.lang;
+      document.documentElement.setAttribute("data-theme", state.theme);
+
+      el("btn-home").textContent = s.home;
+      el("btn-sync").textContent = state.isSyncing ? s.syncing : s.sync;
+      el("btn-sync").disabled = state.isSyncing;
+      el("btn-toggle-add").textContent = el("add-drawer").classList.contains("open") ? s.closeAdd : s.addBtn;
+      el("lang-toggle").textContent = s.langBtn;
+      el("theme-toggle").textContent = state.theme === "light" ? s.themeToDark : s.themeToLight;
+
+      el("page-title").textContent = s.pageTitle;
+      el("page-sub").textContent = s.pageSub;
+      el("sync-status").textContent = state.syncStatusText || s.syncReady;
+
+      el("lbl-stat-total").textContent = s.statTotal;
+      el("lbl-stat-live").textContent = s.statLive;
+      el("lbl-stat-fav").textContent = s.statFav;
+      el("lbl-stat-reach").textContent = s.statReach;
+
+      el("add-title").textContent = s.addTitle;
+      el("btn-add-submit").textContent = s.addSubmit;
+      el("search-input").placeholder = s.searchPlaceholder;
+      el("footer-note").textContent = s.footerNote;
+
+      const all = getAllStreamers();
+      const vnCount = all.filter((x) => x.region === "vn").length;
+      const glCount = all.filter((x) => x.region === "global").length;
+      const favCount = all.filter((x) => state.favourites.has(x.id)).length;
+      const liveCount = all.filter((x) => getStatusInfo(x.id).status === "live").length;
+      const lazyCount = all.filter((x) => getActivityTier(x.streamsPerMonth) === "lazy").length;
+
+      const tabs = [
+        { id: "all", label: `${s.tabAll} (${all.length})` },
+        { id: "vn", label: `${s.tabVn} (${vnCount})` },
+        { id: "global", label: `${s.tabGlobal} (${glCount})` },
+        { id: "fav", label: `${s.tabFav} (${favCount})` },
+        { id: "live", label: `${s.tabLive} (${liveCount})` },
+        { id: "lazy", label: `${s.tabLazy} (${lazyCount})` }
+      ];
+
+      el("region-tabs").innerHTML = tabs.map((tab) =>
+        `<button type="button" class="tab-btn${state.tab === tab.id ? " active" : ""}" data-tab="${tab.id}">${escapeHtml(tab.label)}</button>`
+      ).join("");
+
+      const topicOpts = [
+        { id: "all", label: s.allTopics },
+        { id: "valorant", label: s.topicValorant },
+        { id: "lol", label: s.topicLol },
+        { id: "chess", label: s.topicChess },
+        { id: "fps", label: s.topicFps },
+        { id: "variety", label: s.topicVariety }
+      ];
+      el("topic-filter").innerHTML = topicOpts.map((opt) =>
+        `<option value="${opt.id}"${state.topic === opt.id ? " selected" : ""}>${escapeHtml(opt.label)}</option>`
+      ).join("");
+
+      const platOpts = [
+        { id: "all", label: s.allPlatforms },
+        { id: "youtube", label: "youtube" },
+        { id: "twitch", label: "twitch" },
+        { id: "kick", label: "kick" },
+        { id: "tiktok", label: "tiktok" },
+        { id: "bilibili", label: "bilibili" },
+        { id: "nimo", label: "nimo" },
+        { id: "soop", label: "soop" },
+        { id: "chzzk", label: "chzzk" }
+      ];
+      el("platform-filter").innerHTML = platOpts.map((opt) =>
+        `<option value="${opt.id}"${state.platform === opt.id ? " selected" : ""}>${escapeHtml(opt.label)}</option>`
+      ).join("");
+
+      const sortOpts = [
+        { id: "radar", label: s.sortRadar },
+        { id: "rank", label: s.sortRank },
+        { id: "streams", label: s.sortStreams },
+        { id: "fav", label: s.sortFav },
+        { id: "name", label: s.sortName }
+      ];
+      el("sort-select").innerHTML = sortOpts.map((opt) =>
+        `<option value="${opt.id}"${state.sort === opt.id ? " selected" : ""}>${escapeHtml(opt.label)}</option>`
+      ).join("");
+    }
+
+    function renderAll() {
+      renderStatic();
+      renderGridAndStats();
+    }
+
+    function init() {
+      el("btn-sync").addEventListener("click", () => syncLive({ includeAllYoutube: true }));
+
+      el("btn-toggle-add").addEventListener("click", () => {
+        el("add-drawer").classList.toggle("open");
+        renderStatic();
+      });
+
+      el("lang-toggle").addEventListener("click", () => {
+        state.lang = state.lang === "en" ? "vi" : "en";
+        localStorage.setItem(STORAGE_LANG, state.lang);
+        renderAll();
+      });
+
+      el("theme-toggle").addEventListener("click", () => {
+        state.theme = state.theme === "light" ? "dark" : "light";
+        localStorage.setItem(STORAGE_THEME, state.theme);
+        renderStatic();
+      });
+
+      el("btn-stat-live").addEventListener("click", () => {
+        state.tab = state.tab === "live" ? "all" : "live";
+        renderAll();
+      });
+
+      el("btn-stat-fav").addEventListener("click", () => {
+        state.tab = state.tab === "fav" ? "all" : "fav";
+        renderAll();
+      });
+
+      el("region-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        state.tab = btn.dataset.tab;
+        renderAll();
+      });
+
+      el("search-input").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderGridAndStats();
+      });
+
+      el("topic-filter").addEventListener("change", (e) => {
+        state.topic = e.target.value;
+        renderGridAndStats();
+      });
+
+      el("platform-filter").addEventListener("change", (e) => {
+        state.platform = e.target.value;
+        renderGridAndStats();
+      });
+
+      el("sort-select").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderGridAndStats();
+      });
+
+      el("streamer-grid").addEventListener("click", async (e) => {
+        const actionBtn = e.target.closest("[data-action]");
+        if (!actionBtn) return;
+        const card = actionBtn.closest(".card");
+        if (!card) return;
+        const id = card.dataset.id;
+        const action = actionBtn.dataset.action;
+
+        if (action === "fav") {
+          toggleFavourite(id);
+          renderStatic();
+        } else if (action === "remove") {
+          removeCustomStreamer(id);
+        } else if (action === "check") {
+          const item = getAllStreamers().find((x) => x.id === id);
+          if (!item) return;
+          if (item.twitchUser) await checkTwitchStreamer(item);
+          if (item.ytHandle && (!item.twitchUser || getStatusInfo(id).status !== "live")) {
+            await checkYoutubeStreamer(item);
+          }
+          renderStatic();
+        }
+      });
+
+      el("add-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = el("custom-name").value.trim();
+        const handle = el("custom-handle").value.trim();
+        const platform = el("custom-platform").value;
+        const region = el("custom-region").value;
+        const spm = Math.max(0, Math.min(60, parseInt(el("custom-spm").value, 10) || 0));
+        if (!name || !handle) return;
+
+        const cleanSlug = handle.replace(/^@/, "").trim();
+        const id = `custom-${Date.now()}`;
+        const entry = {
+          id,
+          name: name.toLowerCase(),
+          alias: handle,
+          region,
+          topic: "variety",
+          category: "custom",
+          primary: platform,
+          followers: 0,
+          followerUnit: platform === "youtube" ? "subs" : "followers",
+          streamsPerMonth: spm,
+          platforms: {},
+          isCustom: true
+        };
+
+        if (platform === "twitch") {
+          entry.twitchUser = cleanSlug.toLowerCase();
+          entry.platforms.twitch = `https://www.twitch.tv/${encodeURIComponent(entry.twitchUser)}`;
+        } else if (platform === "youtube") {
+          entry.ytHandle = handle.startsWith("@") ? handle : `@${cleanSlug}`;
+          entry.platforms.youtube = `https://www.youtube.com/${entry.ytHandle}/live`;
+        } else if (platform === "kick") {
+          entry.kickUser = cleanSlug.toLowerCase();
+          entry.platforms.kick = `https://kick.com/${encodeURIComponent(entry.kickUser)}`;
+        } else if (platform === "tiktok") {
+          entry.tiktokUser = cleanSlug.toLowerCase();
+          entry.platforms.tiktok = `https://www.tiktok.com/@${encodeURIComponent(entry.tiktokUser)}`;
+        }
+
+        state.customStreamers.push(entry);
+        state.favourites.add(id);
+        saveCustom();
+        saveFavourites();
+
+        el("custom-name").value = "";
+        el("custom-handle").value = "";
+        el("add-drawer").classList.remove("open");
+        renderAll();
+
+        if (entry.twitchUser) await checkTwitchStreamer(entry);
+        else if (entry.ytHandle) await checkYoutubeStreamer(entry);
+        renderStatic();
+      });
+
+      renderAll();
+      syncLive({ includeAllYoutube: false });
+    }
+
+    init();
+  </script>
+</body>
+</html>
