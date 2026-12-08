@@ -401,6 +401,12 @@
       border-color: var(--line-subtle);
     }
 
+    .status-badge.unknown {
+      background: var(--off-bg);
+      color: var(--subtext-color);
+      border-color: var(--line-subtle);
+    }
+
     .status-badge.checking {
       background: var(--off-bg);
       color: var(--subtext-color);
@@ -1752,6 +1758,7 @@
         live: "live",
         off: "off",
         checking: "checking",
+        unknown: "unknown",
         watchLive: "watch live ↗",
         watchStream: "open stream ↗",
         checkCard: "check",
@@ -1813,6 +1820,7 @@
         live: "live",
         off: "off",
         checking: "đang check",
+        unknown: "chưa rõ",
         watchLive: "xem live ngay ↗",
         watchStream: "mở kênh stream ↗",
         checkCard: "check",
@@ -1882,7 +1890,7 @@
     }
 
     function formatExact(n) {
-      if (!n || isNaN(n)) return "—";
+      if (n === null || n === undefined || isNaN(n)) return "—";
       return Number(n).toLocaleString("en-US");
     }
 
@@ -2062,22 +2070,24 @@
       renderGridAndStats();
 
       try {
-        const target = `https://www.youtube.com/${s.ytHandle}/live`;
-        const proxy = `https://api.allorigins.win/get?url=${encodeURIComponent(target)}`;
-        const res = await fetchWithTimeout(proxy, {}, 10000);
-        if (!res.ok) throw new Error("proxy error");
-        const data = await res.json();
-        const html = data && data.contents ? data.contents : "";
-        const isLive = html.includes('"isLiveNow":true')
-          || (html.includes('rel="canonical" href="https://www.youtube.com/watch?v=') && html.includes('"isLive":true'));
+        const url = `https://r.jina.ai/http://www.youtube.com/${s.ytHandle}/live`;
+        const res = await fetchWithTimeout(url, {}, 15000);
+        if (!res.ok) throw new Error(`YouTube status request failed: ${res.status}`);
+        const page = await res.text();
+        if (!page.includes("Markdown Content:")) throw new Error("Unrecognized YouTube status response");
+        const isLive = /\bstarted streaming \d+(?:[,.]\d+)?\s+(?:seconds?|minutes?|hours?|days?) ago\b/i.test(page);
         state.liveMap[s.id] = {
           status: isLive ? "live" : "off",
           uptime: isLive ? "youtube live" : "",
-          synced: Boolean(html),
+          synced: true,
           source: "youtube"
         };
       } catch {
-        state.liveMap[s.id] = { status: "off", synced: false };
+        state.liveMap[s.id] = {
+          ...prev,
+          status: prev.synced ? prev.status : "unknown",
+          synced: false
+        };
       }
       renderGridAndStats();
     }
@@ -2243,8 +2253,9 @@
         const primaryUrl = item.platforms[item.primary] || Object.values(item.platforms)[0];
         const canCheck = Boolean(item.twitchUser || item.ytHandle);
 
-        const statusClass = isLive ? "live" : isChecking ? "checking" : "off";
-        const statusText = isLive ? s.live : isChecking ? s.checking : s.off;
+        const isUnknown = info.status === "unknown";
+        const statusClass = isLive ? "live" : isChecking ? "checking" : isUnknown ? "unknown" : "off";
+        const statusText = isLive ? s.live : isChecking ? s.checking : isUnknown ? s.unknown : s.off;
         const unitLabel = item.followerUnit === "subs" ? s.subs : s.followers;
         const tierLabel = tier === "lazy" ? s.tierLazy : tier === "active" ? s.tierActive : s.tierRegular;
 
