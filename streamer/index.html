@@ -1998,6 +1998,20 @@
       }
     }
 
+    let nextYoutubeRequestAt = 0;
+
+    async function fetchYoutubePage(url) {
+      const now = Date.now();
+      const waitMs = Math.max(0, nextYoutubeRequestAt - now);
+      nextYoutubeRequestAt = now + waitMs + 3100;
+      if (waitMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, waitMs));
+      }
+      return fetchWithTimeout(url, {
+        headers: { "X-No-Cache": "true" }
+      }, 15000);
+    }
+
     async function checkTwitchStreamer(s) {
       if (!s.twitchUser) return;
       const prev = state.liveMap[s.id] || {};
@@ -2071,9 +2085,7 @@
 
       try {
         const url = `https://r.jina.ai/http://www.youtube.com/${s.ytHandle}/live`;
-        const res = await fetchWithTimeout(url, {
-          headers: { "X-No-Cache": "true" }
-        }, 15000);
+        const res = await fetchYoutubePage(url);
         if (!res.ok) throw new Error(`YouTube status request failed: ${res.status}`);
         const page = await res.text();
         if (!page.includes("Markdown Content:")) throw new Error("Unrecognized YouTube status response");
@@ -2551,7 +2563,7 @@
       });
 
       renderAll();
-      syncLive({ includeAllYoutube: false });
+      syncLive({ includeAllYoutube: true });
     }
 
     init();
