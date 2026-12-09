@@ -2071,7 +2071,9 @@
 
       try {
         const url = `https://r.jina.ai/http://www.youtube.com/${s.ytHandle}/live`;
-        const res = await fetchWithTimeout(url, {}, 15000);
+        const res = await fetchWithTimeout(url, {
+          headers: { "X-No-Cache": "true" }
+        }, 15000);
         if (!res.ok) throw new Error(`YouTube status request failed: ${res.status}`);
         const page = await res.text();
         if (!page.includes("Markdown Content:")) throw new Error("Unrecognized YouTube status response");
