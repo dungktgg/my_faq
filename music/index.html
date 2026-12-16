@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" id="page-description" content="A few of my favorite Spotify playlists." />
+  <title>my favorite music</title>
+  <style>
+    @font-face {
+      font-family: "DINNextRoundedLTW01-Regular";
+      src: url("/DINfont.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --bg-color: #a97954;
+      --card-bg: #f6f2ea;
+      --text-color: #34000b;
+      --subtext-color: #532c2e;
+      --border-color: #a97954;
+      --btn-bg: #f6f2ea;
+      --btn-border: #a97954;
+      --shadow-color: rgba(52, 0, 11, 0.15);
+      --main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-color: #532c2e;
+      --card-bg: #34000b;
+      --text-color: #f6f2ea;
+      --subtext-color: #f6f2ea;
+      --border-color: #a97954;
+      --btn-bg: #34000b;
+      --btn-border: #a97954;
+      --shadow-color: rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-lang="en"] {
+      --main-font: "DINNextRoundedLTW01-Regular", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    body, h1, p, a, button {
+      text-transform: lowercase;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 40px 20px;
+      overflow-x: clip;
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--main-font);
+      line-height: 1.6;
+      transition: background-color 250ms ease, color 250ms ease;
+    }
+
+    .container {
+      width: min(100%, 920px);
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 16px;
+      z-index: 25;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 36px;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    .top-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .control-btn {
+      padding: 9px 16px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text-color);
+      font: 600 0.95rem var(--main-font);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .control-btn:focus-visible {
+      outline: 2px solid var(--text-color);
+      outline-offset: 3px;
+    }
+
+    header {
+      margin-bottom: 26px;
+    }
+
+    h1 {
+      margin-bottom: 6px;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      color: var(--subtext-color);
+    }
+
+    .playlist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .playlist-card {
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      box-shadow: 0 8px 24px var(--shadow-color);
+      transition: background-color 250ms ease, border-color 250ms ease;
+    }
+
+    .playlist-card iframe {
+      display: block;
+      width: 100%;
+      height: 352px;
+      border: 0;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 28px 14px; }
+      .top-bar { top: 10px; margin-bottom: 28px; }
+      .top-bar-actions { gap: 8px; }
+      .control-btn { padding: 8px 12px; font-size: 0.88rem; }
+      .playlist-grid { grid-template-columns: 1fr; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top-bar">
+      <a class="control-btn" href="/" id="home-link">← home</a>
+      <div class="top-bar-actions" role="group" aria-label="Page settings">
+        <button class="control-btn" id="lang-toggle" type="button" aria-label="Switch to Vietnamese">🇻🇳 vietnamese</button>
+        <button class="control-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">🌙 dark</button>
+      </div>
+    </div>
+
+    <header>
+      <h1 data-en="my favorite music">nhạc yêu thích</h1>
+      <p class="subtitle" data-en="a few playlists i keep coming back to.">một vài playlist mình thường nghe.</p>
+    </header>
+
+    <div class="playlist-grid" role="region" aria-label="Spotify playlists">
+      <section class="playlist-card" aria-label="Spotify playlist 1">
+        <iframe data-testid="embed-iframe" title="Spotify playlist 1" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/4hqYhr2bkxIiYMuW8MwVuV?utm_source=generator&amp;si=12258b3b3a344c26" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </section>
+      <section class="playlist-card" aria-label="Spotify playlist 2">
+        <iframe data-testid="embed-iframe" title="Spotify playlist 2" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/0nTG8sfdYCNBNWJdgDH9g4?utm_source=generator&amp;si=006f2c3dc5e742b0" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </section>
+      <section class="playlist-card" aria-label="Spotify playlist 3">
+        <iframe data-testid="embed-iframe" title="Spotify playlist 3" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7hqUvCvlRrKggQMVhQfdjR?utm_source=generator&amp;si=746f7914483945d9" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </section>
+      <section class="playlist-card" aria-label="Spotify playlist 4">
+        <iframe data-testid="embed-iframe" title="Spotify playlist 4" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7svEqt67izltFBi2uBr1Kp?utm_source=generator&amp;si=c3883400a96c4e8d" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </section>
+    </div>
+  </main>
+  <script>
+    const state = { lang: "en", theme: "light" };
+    const description = document.querySelector("#page-description");
+    const langToggle = document.querySelector("#lang-toggle");
+    const themeToggle = document.querySelector("#theme-toggle");
+    const homeLink = document.querySelector("#home-link");
+    const localizedNodes = [...document.querySelectorAll("[data-en]")].map((node) => ({
+      node,
+      vietnamese: node.textContent
+    }));
+
+    const render = () => {
+      const english = state.lang === "en";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dataset.lang = state.lang;
+      document.documentElement.dataset.theme = state.theme;
+      localizedNodes.forEach(({ node, vietnamese }) => {
+        node.textContent = english ? node.dataset.en : vietnamese;
+      });
+      langToggle.textContent = english ? "🇻🇳 vietnamese" : "🇬🇧 english";
+      langToggle.setAttribute("aria-label", english ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh");
+      themeToggle.textContent = state.theme === "light"
+        ? (english ? "🌙 dark" : "🌙 tối")
+        : (english ? "☀️ light" : "☀️ sáng");
+      themeToggle.setAttribute("aria-label", state.theme === "light"
+        ? (english ? "Switch to dark mode" : "Chuyển sang giao diện tối")
+        : (english ? "Switch to light mode" : "Chuyển sang giao diện sáng"));
+      homeLink.textContent = english ? "← home" : "← trang chủ";
+      document.title = english ? "my favorite music" : "nhạc yêu thích";
+      description.content = english
+        ? "A few of my favorite Spotify playlists."
+        : "Một vài playlist Spotify yêu thích của mình.";
+    };
+
+    langToggle.addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "vi" : "en";
+      render();
+    });
+    themeToggle.addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
