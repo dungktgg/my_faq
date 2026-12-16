@@ -224,7 +224,7 @@
       position: relative;
       padding: 12px 14px 22px;
       border: 1px solid transparent;
-      border-radius: 18px;
+      border-radius: 0;
       transition: opacity 400ms ease, transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 400ms ease, background 500ms ease, box-shadow 600ms ease, backdrop-filter 500ms ease;
     }
 
@@ -287,7 +287,7 @@
     }
 
     .achievement-list li {
-      padding-left: 12px;
+      padding: 8px 12px;
       border-left: 2px solid var(--line);
     }
 
@@ -307,7 +307,7 @@
       max-width: min(320px, calc(100vw - 48px));
       padding: 8px 11px;
       border: 1px solid var(--glass-border);
-      border-radius: 8px;
+      border-radius: 0;
       background: var(--card);
       color: var(--ink);
       box-shadow: 0 6px 20px var(--shadow);
@@ -328,6 +328,8 @@
     }
 
     .achievement:hover::after,
+    .achievement-list li:hover .achievement::after,
+    .achievement-list li:focus-within .achievement::after,
     .achievement:focus-visible::after {
       opacity: 1;
       visibility: visible;
@@ -636,7 +638,7 @@
       };
 
       achievements.forEach((achievement) => {
-        achievement.addEventListener("pointerenter", () => positionAwardTooltip(achievement));
+        achievement.closest(".achievement-list li")?.addEventListener("pointerenter", () => positionAwardTooltip(achievement));
         achievement.addEventListener("focus", () => positionAwardTooltip(achievement));
       });
 
