@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>edu</title>
+  <meta name="description" content="Hồ sơ học tập và timeline thành tích của Phạm Minh Dũng từ năm 2011 đến 2025." />
+  <title>Hành trình học tập — Phạm Minh Dũng</title>
   <style>
     @font-face {
       font-family: "DIN";
@@ -11,57 +12,374 @@
       font-display: swap;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+    :root {
+      color-scheme: light;
+      --paper: #f8f1e7;
+      --card: #fffdf9;
+      --ink: #241d19;
+      --muted: #6b5d54;
+      --line: #ded3c7;
+      --accent: #754b36;
+    }
+
+    * { box-sizing: border-box; }
 
     body {
-      font-family: "DIN", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #a97954;
-      color: #34000b;
-      min-height: 100vh;
-      padding: 40px 20px;
-      text-transform: lowercase;
-      line-height: 1.6;
+      margin: 0;
+      padding: 48px 20px 64px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DIN", "Segoe UI", sans-serif;
+      line-height: 1.55;
     }
 
-    .card {
-      max-width: 480px;
+    main {
+      width: min(100%, 760px);
       margin: 0 auto;
-      background: #f6f2ea;
-      border: 1px solid #a97954;
-      padding: 28px 24px;
     }
+
+    h1, h2, p { margin-top: 0; }
 
     h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 20px;
+      margin-bottom: 8px;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: 1.2rem;
       letter-spacing: -0.02em;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
+    .eyebrow, .date {
+      color: var(--accent);
+      font-weight: 700;
     }
 
-    tr { border-bottom: 1px solid rgba(52,0,11,0.12); }
-    tr:last-child { border-bottom: none; }
+    .eyebrow {
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
 
-    td { padding: 9px 0; vertical-align: top; }
-    td:first-child { color: #532c2e; width: 32%; }
-    td:last-child { font-weight: 600; }
+    .intro {
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .panel {
+      margin-bottom: 20px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+      margin: 0;
+    }
+
+    .profile div { min-width: 0; }
+
+    dt {
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .schools {
+      display: grid;
+      gap: 0;
+    }
+
+    .school {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .school:first-child { border-top: 0; padding-top: 0; }
+    .school:last-child { padding-bottom: 0; }
+    .school-years { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .school-name { font-weight: 700; }
+    .school-detail { color: var(--muted); }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0 0 0 26px;
+      list-style: none;
+    }
+
+    .timeline::before {
+      position: absolute;
+      top: 8px;
+      bottom: 10px;
+      left: 6px;
+      width: 1px;
+      background: var(--line);
+      content: "";
+    }
+
+    .event {
+      position: relative;
+      padding: 0 0 22px;
+    }
+
+    .event:last-child { padding-bottom: 0; }
+
+    .event::before {
+      position: absolute;
+      top: 7px;
+      left: -24px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+
+    .date {
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .achievement-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .achievement-list li {
+      padding-left: 12px;
+      border-left: 2px solid var(--line);
+    }
+
+    .achievement { font-weight: 700; }
+    .detail { color: var(--muted); font-size: 0.94rem; }
+
+    .summary {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 32px 14px 44px; }
+      .panel { padding: 19px 16px; }
+      .profile { grid-template-columns: 1fr; gap: 12px; }
+      .school { grid-template-columns: 1fr; gap: 2px; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>edu</h1>
-    <table>
-      <tr><td>lớp 8</td><td>tin học trẻ thị xã</td></tr>
-      <tr><td>lớp 9</td><td>hsg toán thị xã, tỉnh</td></tr>
-      <tr><td>lớp 10</td><td>hsg tin học — giải ba</td></tr>
-      <tr><td>lớp 11</td><td>hsg tin học — giải nhì</td></tr>
-      <tr><td>lớp 12</td><td>hsg tin học — giải ba</td></tr>
-    </table>
-  </div>
+  <main>
+    <header>
+      <p class="eyebrow">Hồ sơ cá nhân · 2010—2025</p>
+      <h1>Phạm Minh Dũng</h1>
+      <p class="intro">15 năm học tập liên tục · 29 giấy khen, giấy chứng nhận và bằng biểu dương</p>
+    </header>
+
+    <section class="panel" aria-labelledby="profile-title">
+      <h2 id="profile-title">Thông tin cá nhân</h2>
+      <dl class="profile">
+        <div>
+          <dt>Ngày sinh</dt>
+          <dd>07/08/2007</dd>
+        </div>
+        <div>
+          <dt>Nơi sinh</dt>
+          <dd>Thị xã Kỳ Anh, Hà Tĩnh</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="school-title">
+      <h2 id="school-title">Quá trình học tập</h2>
+      <div class="schools">
+        <div class="school">
+          <span class="school-years">2010—2013</span>
+          <div><span class="school-name">Mầm non Kỳ Trinh</span><br /><span class="school-detail">Mẫu giáo 3–4, 4–5 và 5 tuổi</span></div>
+        </div>
+        <div class="school">
+          <span class="school-years">2013—2018</span>
+          <div><span class="school-name">Tiểu học Kỳ Trinh</span><br /><span class="school-detail">Lớp 1A–5A</span></div>
+        </div>
+        <div class="school">
+          <span class="school-years">2018—2022</span>
+          <div><span class="school-name">THCS Kỳ Trinh · THCS Trinh Lợi</span><br /><span class="school-detail">Lớp 6A–7A tại Kỳ Trinh; lớp 8A–9A tại Trinh Lợi</span></div>
+        </div>
+        <div class="school">
+          <span class="school-years">2022—2025</span>
+          <div><span class="school-name">THPT Kỳ Anh</span><br /><span class="school-detail">Lớp 10A4–12A4</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Timeline thành tích</h2>
+      <ol class="timeline">
+        <li class="event">
+          <p class="date"><time datetime="2011-05">Tháng 5, 2011</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Bé khỏe – Bé ngoan</span><br /><span class="detail">Giấy khen · Mẫu giáo 3–4 tuổi, Trường Mầm non Kỳ Trinh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2012-05">Tháng 5, 2012</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Bé khỏe – Bé ngoan</span><br /><span class="detail">Giấy khen · Mẫu giáo 4–5 tuổi, Trường Mầm non Kỳ Trinh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2013-05">Tháng 5, 2013</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Bé khỏe – Bé ngoan – Xuất sắc</span><br /><span class="detail">Giấy khen · Mẫu giáo 5 tuổi, Trường Mầm non Kỳ Trinh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2014-05">Tháng 5, 2014</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Học sinh giỏi</span><br /><span class="detail">Giấy khen · Lớp 1A, Trường Tiểu học Kỳ Trinh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2015-05">Tháng 5, 2015</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Hoàn thành tốt nội dung học tập các môn học</span><br /><span class="detail">Giấy khen · Lớp 2A, Trường Tiểu học Kỳ Trinh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2016-05">Tháng 5, 2016</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Hoàn thành xuất sắc các môn học và hoạt động giáo dục</span><br /><span class="detail">Giấy khen · Lớp 3A, Trường Tiểu học Kỳ Trinh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2017-05">Tháng 5, 2017</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Hoàn thành xuất sắc các môn học và hoạt động giáo dục</span><br /><span class="detail">Giấy khen · Lớp 4A, Trường Tiểu học Kỳ Trinh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2018-05">Tháng 5, 2018</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Hoàn thành xuất sắc nhiệm vụ học tập và rèn luyện</span><br /><span class="detail">Giấy khen · Lớp 5A, Trường Tiểu học Kỳ Trinh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2019-05">Tháng 5, 2019</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 6A, Trường THCS Kỳ Trinh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2020-07">Tháng 7, 2020</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 7A, Trường THCS Kỳ Trinh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2021-05">Tháng 5, 2021</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VI, khối THCS</span><br /><span class="detail">Chứng nhận của Ban tổ chức · Lớp 8A, Trường THCS Trinh Lợi</span></li>
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 8A, Trường THCS Trinh Lợi</span></li>
+            <li><span class="achievement">Đạt giải môn Toán – kỳ thi học sinh giỏi cấp trường</span><br /><span class="detail">Giấy chứng nhận · Lớp 8A, Trường THCS Trinh Lợi</span></li>
+            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VI</span><br /><span class="detail">Giấy chứng nhận của UBND TX Kỳ Anh · Lớp 8A, Trường THCS Trinh Lợi</span></li>
+            <li><span class="achievement">Giải Ba – Vật lý, kỳ thi học sinh giỏi lớp 9 cấp thị xã</span><br /><span class="detail">Giấy chứng nhận · Lớp 8A, Trường THCS Trinh Lợi</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2022-04">Tháng 4, 2022</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Giải Khuyến khích – Toán, kỳ thi chọn học sinh giỏi tỉnh lớp 9 THCS</span><br /><span class="detail">Giấy chứng nhận HSG tỉnh · Lớp 9A, Trường THCS Trinh Lợi</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2022-05">Tháng 5, 2022</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Giải Khuyến khích – Toán, kỳ thi học sinh giỏi lớp 9 cấp thị xã</span><br /><span class="detail">Giấy chứng nhận · Lớp 9A, Trường THCS Trinh Lợi</span></li>
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 9A, Trường THCS Trinh Lợi</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2023-04">Tháng 4, 2023</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Giải Nhì – Tin học 10, kỳ thi chọn học sinh giỏi cấp tỉnh</span><br /><span class="detail">Giấy khen · Lớp 10A4, Trường THPT Kỳ Anh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2023-05">Tháng 5, 2023</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VII, khối THPT</span><br /><span class="detail">Chứng nhận · Lớp 10A4, Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 10A4, Trường THPT Kỳ Anh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2023-08">Tháng 8, 2023</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Giải Nhì – Tin học, kỳ thi học sinh giỏi lớp 10 cấp tỉnh</span><br /><span class="detail">Giấy khen của Chủ tịch UBND TX Kỳ Anh · Trường THPT Kỳ Anh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2024-03">Tháng 3, 2024</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Giải Nhì – Tin học, kỳ thi học sinh giỏi tỉnh lớp 11</span><br /><span class="detail">Giấy khen · Lớp 11A4, Trường THPT Kỳ Anh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2024-05">Tháng 5, 2024</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VIII, khối THPT</span><br /><span class="detail">Chứng nhận của Ban tổ chức · Lớp 11A4, Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 11A4, Trường THPT Kỳ Anh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2024-08">Tháng 8, 2024</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Giải Nhì – Học sinh giỏi cấp tỉnh môn Tin học lớp 11</span><br /><span class="detail">Biểu dương của UBND TX Kỳ Anh · Lớp 11, Trường THPT Kỳ Anh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2024-09">Tháng 9, 2024</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Thành tích xuất sắc trong công tác Đoàn và phong trào thanh niên</span><br /><span class="detail">Giấy khen · Chi đoàn 11A4, Trường THPT Kỳ Anh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2024-12">Tháng 12, 2024</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Giải Ba – Tin học, kỳ thi học sinh giỏi tỉnh lớp 12</span><br /><span class="detail">Giấy khen · Lớp 12A4, Trường THPT Kỳ Anh</span></li>
+          </ul>
+        </li>
+        <li class="event">
+          <p class="date"><time datetime="2025-05">Tháng 5, 2025</time></p>
+          <ul class="achievement-list">
+            <li><span class="achievement">Học sinh Xuất sắc</span><br /><span class="detail">Giấy khen · Lớp 12A4, Trường THPT Kỳ Anh</span></li>
+          </ul>
+        </li>
+      </ol>
+      <p class="summary">Tổng cộng 29 văn bằng khen thưởng; số liệu đã loại 3 ảnh trùng lặp trong 32 ảnh.</p>
+    </section>
+  </main>
 </body>
 </html>
