@@ -319,12 +319,32 @@
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(calc(-100% - 8px));
+      transform: translateY(4px);
       transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    }
+
+    .achievement[data-tooltip-placement="above"]::after {
+      transform: translateY(calc(-100% - 8px));
     }
 
     .achievement[data-tooltip-placement="below"]::after {
       transform: translateY(8px);
+    }
+
+    .achievement[data-tooltip-placement="cursor-right-below"]::after {
+      transform: translate(14px, 14px);
+    }
+
+    .achievement[data-tooltip-placement="cursor-left-below"]::after {
+      transform: translate(calc(-100% - 14px), 14px);
+    }
+
+    .achievement[data-tooltip-placement="cursor-right-above"]::after {
+      transform: translate(14px, calc(-100% - 14px));
+    }
+
+    .achievement[data-tooltip-placement="cursor-left-above"]::after {
+      transform: translate(calc(-100% - 14px), calc(-100% - 14px));
     }
 
     .achievement:hover::after,
@@ -333,7 +353,6 @@
     .achievement:focus-visible::after {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0);
     }
 
     .achievement:focus-visible {
@@ -627,9 +646,17 @@
         });
       };
 
-      const positionAwardTooltip = (achievement) => {
+      const positionAwardTooltip = (achievement, pointerEvent) => {
         const bounds = achievement.getBoundingClientRect();
         const tooltipWidth = Math.min(320, window.innerWidth - 48);
+        if (pointerEvent) {
+          const horizontal = pointerEvent.clientX + tooltipWidth + 22 <= window.innerWidth - 8 ? "right" : "left";
+          const vertical = pointerEvent.clientY + 86 <= window.innerHeight - 8 ? "below" : "above";
+          achievement.style.setProperty("--award-tooltip-left", `${pointerEvent.clientX}px`);
+          achievement.style.setProperty("--award-tooltip-top", `${pointerEvent.clientY}px`);
+          achievement.dataset.tooltipPlacement = `cursor-${horizontal}-${vertical}`;
+          return;
+        }
         const left = Math.max(24, Math.min(bounds.left, window.innerWidth - tooltipWidth - 24));
         const below = bounds.top < 80;
         achievement.style.setProperty("--award-tooltip-left", `${left}px`);
@@ -638,7 +665,18 @@
       };
 
       achievements.forEach((achievement) => {
-        achievement.closest(".achievement-list li")?.addEventListener("pointerenter", () => positionAwardTooltip(achievement));
+        const awardItem = achievement.closest(".achievement-list li");
+        awardItem?.addEventListener("pointerenter", (event) => positionAwardTooltip(achievement, event));
+        awardItem?.addEventListener("pointermove", (event) => positionAwardTooltip(achievement, event));
+        awardItem?.addEventListener("pointerleave", () => {
+          if (achievement.matches(":focus")) {
+            positionAwardTooltip(achievement);
+            return;
+          }
+          achievement.style.removeProperty("--award-tooltip-left");
+          achievement.style.removeProperty("--award-tooltip-top");
+          delete achievement.dataset.tooltipPlacement;
+        });
         achievement.addEventListener("focus", () => positionAwardTooltip(achievement));
       });
 
@@ -740,7 +778,19 @@
       };
 
       window.addEventListener("scroll", requestTimelineUpdate, { passive: true });
-      window.addEventListener("resize", requestTimelineUpdate);
+      window.addEventListener("resize", () => {
+        requestTimelineUpdate();
+        const activeAwards = new Set(document.querySelectorAll(".achievement-list li:hover .achievement, .achievement:focus"));
+        achievements.forEach((achievement) => {
+          if (activeAwards.has(achievement)) {
+            positionAwardTooltip(achievement);
+          } else {
+            achievement.style.removeProperty("--award-tooltip-left");
+            achievement.style.removeProperty("--award-tooltip-top");
+            delete achievement.dataset.tooltipPlacement;
+          }
+        });
+      });
       langToggle.addEventListener("click", () => {
         state.language = state.language === "en" ? "vi" : "en";
         renderLanguage();
