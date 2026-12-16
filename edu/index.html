@@ -34,7 +34,7 @@
     }
 
     main {
-      width: min(100%, 760px);
+      width: min(100%, 980px);
       margin: 0 auto;
     }
 
@@ -80,8 +80,8 @@
 
     .profile {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px 24px;
+      grid-template-columns: 1fr;
+      gap: 12px;
       margin: 0;
     }
 
@@ -125,6 +125,38 @@
       padding: 0 0 0 26px;
       list-style: none;
     }
+
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      align-items: start;
+      gap: 28px;
+    }
+
+    .timeline { grid-column: 1; grid-row: 1; }
+
+    .school-context {
+      position: sticky;
+      top: 24px;
+      grid-column: 2;
+      grid-row: 1;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: var(--paper);
+    }
+
+    .school-context-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .school-context strong { display: block; }
+    .school-context p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
 
     .timeline-status {
       display: flex;
@@ -221,6 +253,8 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .event-school { display: none; }
+
     .achievement-list {
       display: grid;
       gap: 9px;
@@ -243,11 +277,20 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 680px) {
       body { padding: 32px 14px 44px; }
       .panel { padding: 19px 16px; }
-      .profile { grid-template-columns: 1fr; gap: 12px; }
       .school { grid-template-columns: 1fr; gap: 2px; }
+      .timeline-layout { display: flex; flex-direction: column; gap: 18px; }
+      .school-context { position: static; order: -1; width: 100%; }
+      .event-school {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-variant-numeric: normal;
+        font-weight: 400;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -278,10 +321,6 @@
         <div>
           <dt>Ngày sinh</dt>
           <dd>07/08/2007</dd>
-        </div>
-        <div>
-          <dt>Nơi sinh</dt>
-          <dd>Thị xã Kỳ Anh, Hà Tĩnh</dd>
         </div>
       </dl>
     </section>
@@ -317,147 +356,154 @@
       <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-label="Tiến độ timeline thành tích" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <span></span>
       </div>
-      <ol class="timeline">
-        <li class="event">
-          <p class="date"><time datetime="2011-05">Tháng 5, 2011</time></p>
+      <div class="timeline-layout">
+        <aside class="school-context" aria-live="polite">
+          <span class="school-context-label">Trường tại mốc đang xem</span>
+          <strong id="current-school">Trường Mầm non Kỳ Trinh</strong>
+          <p id="current-class">Mẫu giáo 3–4 tuổi</p>
+        </aside>
+        <ol class="timeline">
+        <li class="event" data-school="Trường Mầm non Kỳ Trinh" data-class="Mẫu giáo 3–4 tuổi">
+          <p class="date"><time datetime="2011-05">Tháng 5, 2011</time><span class="event-school">Trường Mầm non Kỳ Trinh · Mẫu giáo 3–4 tuổi</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Bé khỏe – Bé ngoan</span><br /><span class="detail">Giấy khen · Mẫu giáo 3–4 tuổi, Trường Mầm non Kỳ Trinh</span></li>
+            <li><span class="achievement">Bé khỏe – Bé ngoan</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2012-05">Tháng 5, 2012</time></p>
+        <li class="event" data-school="Trường Mầm non Kỳ Trinh" data-class="Mẫu giáo 4–5 tuổi">
+          <p class="date"><time datetime="2012-05">Tháng 5, 2012</time><span class="event-school">Trường Mầm non Kỳ Trinh · Mẫu giáo 4–5 tuổi</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Bé khỏe – Bé ngoan</span><br /><span class="detail">Giấy khen · Mẫu giáo 4–5 tuổi, Trường Mầm non Kỳ Trinh</span></li>
+            <li><span class="achievement">Bé khỏe – Bé ngoan</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2013-05">Tháng 5, 2013</time></p>
+        <li class="event" data-school="Trường Mầm non Kỳ Trinh" data-class="Mẫu giáo 5 tuổi">
+          <p class="date"><time datetime="2013-05">Tháng 5, 2013</time><span class="event-school">Trường Mầm non Kỳ Trinh · Mẫu giáo 5 tuổi</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Bé khỏe – Bé ngoan – Xuất sắc</span><br /><span class="detail">Giấy khen · Mẫu giáo 5 tuổi, Trường Mầm non Kỳ Trinh</span></li>
+            <li><span class="achievement">Bé khỏe – Bé ngoan – Xuất sắc</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2014-05">Tháng 5, 2014</time></p>
+        <li class="event" data-school="Trường Tiểu học Kỳ Trinh" data-class="Lớp 1A">
+          <p class="date"><time datetime="2014-05">Tháng 5, 2014</time><span class="event-school">Trường Tiểu học Kỳ Trinh · Lớp 1A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Học sinh giỏi</span><br /><span class="detail">Giấy khen · Lớp 1A, Trường Tiểu học Kỳ Trinh</span></li>
+            <li><span class="achievement">Học sinh giỏi</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2015-05">Tháng 5, 2015</time></p>
+        <li class="event" data-school="Trường Tiểu học Kỳ Trinh" data-class="Lớp 2A">
+          <p class="date"><time datetime="2015-05">Tháng 5, 2015</time><span class="event-school">Trường Tiểu học Kỳ Trinh · Lớp 2A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Hoàn thành tốt nội dung học tập các môn học</span><br /><span class="detail">Giấy khen · Lớp 2A, Trường Tiểu học Kỳ Trinh</span></li>
+            <li><span class="achievement">Hoàn thành tốt nội dung học tập các môn học</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2016-05">Tháng 5, 2016</time></p>
+        <li class="event" data-school="Trường Tiểu học Kỳ Trinh" data-class="Lớp 3A">
+          <p class="date"><time datetime="2016-05">Tháng 5, 2016</time><span class="event-school">Trường Tiểu học Kỳ Trinh · Lớp 3A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Hoàn thành xuất sắc các môn học và hoạt động giáo dục</span><br /><span class="detail">Giấy khen · Lớp 3A, Trường Tiểu học Kỳ Trinh</span></li>
+            <li><span class="achievement">Hoàn thành xuất sắc các môn học và hoạt động giáo dục</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2017-05">Tháng 5, 2017</time></p>
+        <li class="event" data-school="Trường Tiểu học Kỳ Trinh" data-class="Lớp 4A">
+          <p class="date"><time datetime="2017-05">Tháng 5, 2017</time><span class="event-school">Trường Tiểu học Kỳ Trinh · Lớp 4A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Hoàn thành xuất sắc các môn học và hoạt động giáo dục</span><br /><span class="detail">Giấy khen · Lớp 4A, Trường Tiểu học Kỳ Trinh</span></li>
+            <li><span class="achievement">Hoàn thành xuất sắc các môn học và hoạt động giáo dục</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2018-05">Tháng 5, 2018</time></p>
+        <li class="event" data-school="Trường Tiểu học Kỳ Trinh" data-class="Lớp 5A">
+          <p class="date"><time datetime="2018-05">Tháng 5, 2018</time><span class="event-school">Trường Tiểu học Kỳ Trinh · Lớp 5A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Hoàn thành xuất sắc nhiệm vụ học tập và rèn luyện</span><br /><span class="detail">Giấy khen · Lớp 5A, Trường Tiểu học Kỳ Trinh</span></li>
+            <li><span class="achievement">Hoàn thành xuất sắc nhiệm vụ học tập và rèn luyện</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2019-05">Tháng 5, 2019</time></p>
+        <li class="event" data-school="Trường THCS Kỳ Trinh" data-class="Lớp 6A">
+          <p class="date"><time datetime="2019-05">Tháng 5, 2019</time><span class="event-school">Trường THCS Kỳ Trinh · Lớp 6A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 6A, Trường THCS Kỳ Trinh</span></li>
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2020-07">Tháng 7, 2020</time></p>
+        <li class="event" data-school="Trường THCS Kỳ Trinh" data-class="Lớp 7A">
+          <p class="date"><time datetime="2020-07">Tháng 7, 2020</time><span class="event-school">Trường THCS Kỳ Trinh · Lớp 7A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 7A, Trường THCS Kỳ Trinh</span></li>
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2021-05">Tháng 5, 2021</time></p>
+        <li class="event" data-school="Trường THCS Trinh Lợi" data-class="Lớp 8A">
+          <p class="date"><time datetime="2021-05">Tháng 5, 2021</time><span class="event-school">Trường THCS Trinh Lợi · Lớp 8A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VI, khối THCS</span><br /><span class="detail">Chứng nhận của Ban tổ chức · Lớp 8A, Trường THCS Trinh Lợi</span></li>
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 8A, Trường THCS Trinh Lợi</span></li>
-            <li><span class="achievement">Đạt giải môn Toán – kỳ thi học sinh giỏi cấp trường</span><br /><span class="detail">Giấy chứng nhận · Lớp 8A, Trường THCS Trinh Lợi</span></li>
-            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VI</span><br /><span class="detail">Giấy chứng nhận của UBND TX Kỳ Anh · Lớp 8A, Trường THCS Trinh Lợi</span></li>
-            <li><span class="achievement">Giải Ba – Vật lý, kỳ thi học sinh giỏi lớp 9 cấp thị xã</span><br /><span class="detail">Giấy chứng nhận · Lớp 8A, Trường THCS Trinh Lợi</span></li>
+            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VI, khối THCS</span><br /><span class="detail">Chứng nhận của Ban tổ chức</span></li>
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement">Đạt giải môn Toán – kỳ thi học sinh giỏi cấp trường</span><br /><span class="detail">Giấy chứng nhận</span></li>
+            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VI</span><br /><span class="detail">Giấy chứng nhận của UBND TX Kỳ Anh</span></li>
+            <li><span class="achievement">Giải Ba – Vật lý, kỳ thi học sinh giỏi lớp 9 cấp thị xã</span><br /><span class="detail">Giấy chứng nhận</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2022-04">Tháng 4, 2022</time></p>
+        <li class="event" data-school="Trường THCS Trinh Lợi" data-class="Lớp 9A">
+          <p class="date"><time datetime="2022-04">Tháng 4, 2022</time><span class="event-school">Trường THCS Trinh Lợi · Lớp 9A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Khuyến khích – Toán, kỳ thi chọn học sinh giỏi tỉnh lớp 9 THCS</span><br /><span class="detail">Giấy chứng nhận HSG tỉnh · Lớp 9A, Trường THCS Trinh Lợi</span></li>
+            <li><span class="achievement">Giải Khuyến khích – Toán, kỳ thi chọn học sinh giỏi tỉnh lớp 9 THCS</span><br /><span class="detail">Giấy chứng nhận HSG tỉnh</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2022-05">Tháng 5, 2022</time></p>
+        <li class="event" data-school="Trường THCS Trinh Lợi" data-class="Lớp 9A">
+          <p class="date"><time datetime="2022-05">Tháng 5, 2022</time><span class="event-school">Trường THCS Trinh Lợi · Lớp 9A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Khuyến khích – Toán, kỳ thi học sinh giỏi lớp 9 cấp thị xã</span><br /><span class="detail">Giấy chứng nhận · Lớp 9A, Trường THCS Trinh Lợi</span></li>
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 9A, Trường THCS Trinh Lợi</span></li>
+            <li><span class="achievement">Giải Khuyến khích – Toán, kỳ thi học sinh giỏi lớp 9 cấp thị xã</span><br /><span class="detail">Giấy chứng nhận</span></li>
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2023-04">Tháng 4, 2023</time></p>
+        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 10A4">
+          <p class="date"><time datetime="2023-04">Tháng 4, 2023</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 10A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học 10, kỳ thi chọn học sinh giỏi cấp tỉnh</span><br /><span class="detail">Giấy khen · Lớp 10A4, Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Giải Nhì – Tin học 10, kỳ thi chọn học sinh giỏi cấp tỉnh</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2023-05">Tháng 5, 2023</time></p>
+        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 10A4">
+          <p class="date"><time datetime="2023-05">Tháng 5, 2023</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 10A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VII, khối THPT</span><br /><span class="detail">Chứng nhận · Lớp 10A4, Trường THPT Kỳ Anh</span></li>
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 10A4, Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VII, khối THPT</span><br /><span class="detail">Chứng nhận</span></li>
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2023-08">Tháng 8, 2023</time></p>
+        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 10A4">
+          <p class="date"><time datetime="2023-08">Tháng 8, 2023</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 10A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học, kỳ thi học sinh giỏi lớp 10 cấp tỉnh</span><br /><span class="detail">Giấy khen của Chủ tịch UBND TX Kỳ Anh · Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Giải Nhì – Tin học, kỳ thi học sinh giỏi lớp 10 cấp tỉnh</span><br /><span class="detail">Giấy khen của Chủ tịch UBND TX Kỳ Anh</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2024-03">Tháng 3, 2024</time></p>
+        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 11A4">
+          <p class="date"><time datetime="2024-03">Tháng 3, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 11A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học, kỳ thi học sinh giỏi tỉnh lớp 11</span><br /><span class="detail">Giấy khen · Lớp 11A4, Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Giải Nhì – Tin học, kỳ thi học sinh giỏi tỉnh lớp 11</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2024-05">Tháng 5, 2024</time></p>
+        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 11A4">
+          <p class="date"><time datetime="2024-05">Tháng 5, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 11A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VIII, khối THPT</span><br /><span class="detail">Chứng nhận của Ban tổ chức · Lớp 11A4, Trường THPT Kỳ Anh</span></li>
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen · Lớp 11A4, Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VIII, khối THPT</span><br /><span class="detail">Chứng nhận của Ban tổ chức</span></li>
+            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2024-08">Tháng 8, 2024</time></p>
+        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 11">
+          <p class="date"><time datetime="2024-08">Tháng 8, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 11</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Học sinh giỏi cấp tỉnh môn Tin học lớp 11</span><br /><span class="detail">Biểu dương của UBND TX Kỳ Anh · Lớp 11, Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Giải Nhì – Học sinh giỏi cấp tỉnh môn Tin học lớp 11</span><br /><span class="detail">Biểu dương của UBND TX Kỳ Anh</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2024-09">Tháng 9, 2024</time></p>
+        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Chi đoàn 11A4">
+          <p class="date"><time datetime="2024-09">Tháng 9, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Chi đoàn 11A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Thành tích xuất sắc trong công tác Đoàn và phong trào thanh niên</span><br /><span class="detail">Giấy khen · Chi đoàn 11A4, Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Thành tích xuất sắc trong công tác Đoàn và phong trào thanh niên</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2024-12">Tháng 12, 2024</time></p>
+        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 12A4">
+          <p class="date"><time datetime="2024-12">Tháng 12, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 12A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Ba – Tin học, kỳ thi học sinh giỏi tỉnh lớp 12</span><br /><span class="detail">Giấy khen · Lớp 12A4, Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Giải Ba – Tin học, kỳ thi học sinh giỏi tỉnh lớp 12</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-        <li class="event">
-          <p class="date"><time datetime="2025-05">Tháng 5, 2025</time></p>
+        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 12A4">
+          <p class="date"><time datetime="2025-05">Tháng 5, 2025</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 12A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Học sinh Xuất sắc</span><br /><span class="detail">Giấy khen · Lớp 12A4, Trường THPT Kỳ Anh</span></li>
+            <li><span class="achievement">Học sinh Xuất sắc</span><br /><span class="detail">Giấy khen</span></li>
           </ul>
         </li>
-      </ol>
+        </ol>
+      </div>
       <p class="summary">Tổng cộng 29 văn bằng khen thưởng; số liệu đã loại 3 ảnh trùng lặp trong 32 ảnh.</p>
     </section>
   </main>
@@ -468,8 +514,10 @@
     const progressFill = progressBar?.querySelector("span");
     const currentMilestone = document.querySelector("#current-milestone");
     const scrollPercent = document.querySelector("#scroll-percent");
+    const currentSchool = document.querySelector("#current-school");
+    const currentClass = document.querySelector("#current-class");
 
-    if (timeline && events.length && progressBar && progressFill && currentMilestone && scrollPercent) {
+    if (timeline && events.length && progressBar && progressFill && currentMilestone && scrollPercent && currentSchool && currentClass) {
       document.body.classList.add("scroll-enhanced");
 
       const observer = "IntersectionObserver" in window
@@ -513,6 +561,8 @@
             event.setAttribute("aria-current", "step");
             const date = event.querySelector("time");
             if (date) currentMilestone.textContent = date.textContent;
+            currentSchool.textContent = event.dataset.school;
+            currentClass.textContent = event.dataset.class;
           } else {
             event.removeAttribute("aria-current");
           }
