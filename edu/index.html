@@ -1,40 +1,72 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-lang="vi" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Hồ sơ học tập và timeline thành tích của Phạm Minh Dũng từ năm 2011 đến 2025." />
+  <meta name="description" id="page-description" content="Hành trình học tập và thành tích của Phạm Minh Dũng." />
   <title>Hành trình học tập — Phạm Minh Dũng</title>
   <style>
     @font-face {
-      font-family: "DIN";
+      font-family: "DINNextRoundedLTW01-Regular";
       src: url("/DINfont.ttf") format("truetype");
       font-display: swap;
     }
 
     :root {
       color-scheme: light;
-      --paper: #f8f1e7;
-      --card: #fffdf9;
-      --ink: #241d19;
-      --muted: #6b5d54;
-      --line: #ded3c7;
-      --accent: #754b36;
+      --paper: #a97954;
+      --card: #f6f2ea;
+      --ink: #34000b;
+      --muted: #532c2e;
+      --line: #a97954;
+      --accent: #532c2e;
+      --accent-text: #f6f2ea;
+      --shadow: rgba(52, 0, 11, 0.15);
+      --glass-bg: rgba(246, 242, 234, 0.9);
+      --glass-border: rgba(83, 44, 46, 0.48);
+      --glass-highlight: rgba(255, 255, 255, 0.94);
+      --glass-sheen: rgba(255, 255, 255, 0.9);
+      --glass-mid: rgba(246, 242, 234, 0.5);
+      --glass-tail: rgba(255, 255, 255, 0.7);
+      --main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #532c2e;
+      --card: #34000b;
+      --ink: #f6f2ea;
+      --muted: #f6f2ea;
+      --line: #a97954;
+      --accent: #c29b87;
+      --accent-text: #34000b;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --glass-bg: rgba(52, 0, 11, 0.92);
+      --glass-border: rgba(194, 155, 135, 0.7);
+      --glass-highlight: rgba(194, 155, 135, 0.52);
+      --glass-sheen: rgba(194, 155, 135, 0.54);
+      --glass-mid: rgba(52, 0, 11, 0.72);
+      --glass-tail: rgba(52, 0, 11, 0.94);
+    }
+
+    :root[data-lang="en"] {
+      --main-font: "DINNextRoundedLTW01-Regular", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 48px 20px 64px;
+      padding: 40px 20px 64px;
       background: var(--paper);
       color: var(--ink);
-      font-family: "DIN", "Segoe UI", sans-serif;
+      font-family: var(--main-font);
       line-height: 1.55;
+      transition: background-color 250ms ease, color 250ms ease;
     }
 
     main {
-      width: min(100%, 980px);
+      width: min(100%, 920px);
       margin: 0 auto;
     }
 
@@ -53,22 +85,13 @@
       letter-spacing: -0.02em;
     }
 
-    .eyebrow, .date {
+    .date {
       color: var(--accent);
       font-weight: 700;
     }
 
-    .eyebrow {
-      margin-bottom: 10px;
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .intro {
+    header {
       margin-bottom: 28px;
-      color: var(--muted);
-      font-size: 1.05rem;
     }
 
     .panel {
@@ -76,6 +99,39 @@
       padding: 24px;
       border: 1px solid var(--line);
       background: var(--card);
+      transition: background-color 250ms ease, border-color 250ms ease;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 16px;
+      z-index: 25;
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    .control-btn {
+      font-family: inherit;
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--shadow);
+      border-radius: 0;
+      pointer-events: auto;
+    }
+
+    .control-btn:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
     }
 
     .schools {
@@ -106,37 +162,7 @@
       list-style: none;
     }
 
-    .timeline-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 220px;
-      align-items: start;
-      gap: 48px;
-    }
-
-    .timeline {
-      z-index: 2;
-      grid-column: 1;
-      grid-row: 1;
-    }
-
-    .school-context {
-      position: sticky;
-      top: 24px;
-      z-index: 2;
-      grid-column: 2;
-      grid-row: 1;
-      padding: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      border-radius: 18px;
-      background: rgba(255, 253, 249, 0.56);
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.9), 0 12px 32px rgba(36, 29, 25, 0.08);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      backdrop-filter: blur(18px) saturate(180%);
-      transition: background-color 400ms ease, box-shadow 500ms ease, backdrop-filter 500ms ease;
-    }
-
-    .school-context strong { display: block; }
-    .school-context p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .timeline-layout { display: block; }
 
     .timeline-status {
       display: flex;
@@ -214,14 +240,17 @@
 
     .event.is-active {
       transform: translateY(-2px) scale(1.01);
-      border-color: rgba(255, 255, 255, 0.92);
+      border-color: var(--glass-border);
       background:
-        radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.88), transparent 58%),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 253, 249, 0.42) 58%, rgba(255, 255, 255, 0.62));
-      box-shadow: 0 14px 36px rgba(36, 29, 25, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+        radial-gradient(120% 140% at 0% 0%, var(--glass-sheen), transparent 58%),
+        linear-gradient(135deg, var(--glass-highlight), var(--glass-mid) 58%, var(--glass-tail));
+      box-shadow: 0 14px 36px var(--shadow), inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 var(--glass-border);
       -webkit-backdrop-filter: blur(18px) saturate(180%);
       backdrop-filter: blur(18px) saturate(180%);
     }
+
+    .event:hover,
+    .event:focus-within { z-index: 4; }
 
     .event::before {
       position: absolute;
@@ -247,7 +276,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .event-school { display: none; }
+    .event-school { display: none !important; }
 
     .achievement-list {
       display: grid;
@@ -262,23 +291,62 @@
       border-left: 2px solid var(--line);
     }
 
-    .achievement { font-weight: 700; }
+    .achievement {
+      position: relative;
+      display: inline-block;
+      font-weight: 700;
+      cursor: help;
+    }
+
+    .achievement::after {
+      position: fixed;
+      z-index: 5;
+      top: var(--award-tooltip-top, 0);
+      left: var(--award-tooltip-left, 0);
+      width: max-content;
+      max-width: min(320px, calc(100vw - 48px));
+      padding: 8px 11px;
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 6px 20px var(--shadow);
+      content: attr(data-award-context);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: normal;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(calc(-100% - 8px));
+      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    }
+
+    .achievement[data-tooltip-placement="below"]::after {
+      transform: translateY(8px);
+    }
+
+    .achievement:hover::after,
+    .achievement:focus-visible::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .achievement:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     .detail { color: var(--muted); font-size: 0.94rem; }
 
     @media (max-width: 680px) {
       body { padding: 32px 14px 44px; }
+      .top-bar { top: 10px; gap: 8px; }
+      .control-btn { padding: 8px 12px; font-size: 0.88rem; }
       .panel { padding: 19px 16px; }
       .school { grid-template-columns: 1fr; gap: 2px; }
-      .timeline-layout { display: flex; flex-direction: column; gap: 18px; }
-      .school-context { position: static; order: -1; width: 100%; }
-      .event-school {
-        display: block;
-        margin-top: 2px;
-        color: var(--muted);
-        font-size: 0.84rem;
-        font-variant-numeric: normal;
-        font-weight: 400;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -297,186 +365,194 @@
 </head>
 <body>
   <main>
+    <div class="top-bar">
+      <button class="control-btn" id="lang-toggle" type="button" aria-label="Switch to English">🇬🇧 english</button>
+      <button class="control-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">🌙 tối</button>
+    </div>
     <header>
-      <p class="eyebrow">Hồ sơ cá nhân · 2010—2025</p>
       <h1>Phạm Minh Dũng</h1>
-      <p class="intro">15 năm học tập liên tục · 29 giấy khen, giấy chứng nhận và bằng biểu dương</p>
     </header>
 
     <section class="panel" aria-labelledby="school-title">
-      <h2 id="school-title">Quá trình học tập</h2>
+      <h2 id="school-title" data-en="Education">Quá trình học tập</h2>
       <div class="schools">
         <div class="school">
           <span class="school-years">2010—2013</span>
-          <div><span class="school-name">Mầm non Kỳ Trinh</span><br /><span class="school-detail">Mẫu giáo 3–4, 4–5 và 5 tuổi</span></div>
+          <div><span class="school-name" data-en="Ky Trinh Kindergarten">Mầm non Kỳ Trinh</span><br /><span class="school-detail" data-en="Kindergarten ages 3–4, 4–5, and 5">Mẫu giáo 3–4, 4–5 và 5 tuổi</span></div>
         </div>
         <div class="school">
           <span class="school-years">2013—2018</span>
-          <div><span class="school-name">Tiểu học Kỳ Trinh</span><br /><span class="school-detail">Lớp 1A–5A</span></div>
+          <div><span class="school-name" data-en="Ky Trinh Primary School">Tiểu học Kỳ Trinh</span><br /><span class="school-detail" data-en="Grades 1A–5A">Lớp 1A–5A</span></div>
         </div>
         <div class="school">
           <span class="school-years">2018—2022</span>
-          <div><span class="school-name">THCS Kỳ Trinh · THCS Trinh Lợi</span><br /><span class="school-detail">Lớp 6A–7A tại Kỳ Trinh; lớp 8A–9A tại Trinh Lợi</span></div>
+          <div><span class="school-name" data-en="Ky Trinh Lower Secondary School · Trinh Loi Lower Secondary School · Song Tri Lower Secondary School">THCS Kỳ Trinh · THCS Trinh Lợi · THCS Sông Trí</span><br /><span class="school-detail" data-en="Grades 6A–7A at Ky Trinh; grades 8A–9A at Trinh Loi">Lớp 6A–7A tại Kỳ Trinh; lớp 8A–9A tại Trinh Lợi</span></div>
         </div>
         <div class="school">
           <span class="school-years">2022—2025</span>
-          <div><span class="school-name">THPT Kỳ Anh</span><br /><span class="school-detail">Lớp 10A4–12A4</span></div>
+          <div><span class="school-name" data-en="Ky Anh High School">THPT Kỳ Anh</span><br /><span class="school-detail" data-en="Grades 10A4–12A4">Lớp 10A4–12A4</span></div>
         </div>
       </div>
     </section>
 
     <section class="panel" aria-labelledby="timeline-title">
-      <h2 id="timeline-title">Timeline thành tích</h2>
+      <h2 id="timeline-title" data-en="Achievement Timeline">Timeline thành tích</h2>
       <div class="timeline-status">
-        <p aria-live="polite">Đang xem: <strong id="current-milestone">Cuộn xuống để bắt đầu</strong></p>
+        <p aria-live="polite"><span id="current-label" data-en="Now viewing">Đang xem</span>: <strong id="current-milestone">Cuộn xuống để bắt đầu</strong></p>
         <span id="scroll-percent">0%</span>
       </div>
       <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-label="Tiến độ timeline thành tích" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <span></span>
       </div>
       <div class="timeline-layout">
-        <aside class="school-context" aria-label="Trường và lớp" aria-live="polite">
-          <strong id="current-school">Trường Mầm non Kỳ Trinh</strong>
-          <p id="current-class">Mẫu giáo 3–4 tuổi</p>
-        </aside>
         <ol class="timeline">
         <li class="event" data-school="Trường Mầm non Kỳ Trinh" data-class="Mẫu giáo 3–4 tuổi">
           <p class="date"><time datetime="2011-05">Tháng 5, 2011</time><span class="event-school">Trường Mầm non Kỳ Trinh · Mẫu giáo 3–4 tuổi</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Bé khỏe – Bé ngoan</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Healthy, Well-Behaved Child">Bé khỏe – Bé ngoan</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường Mầm non Kỳ Trinh" data-class="Mẫu giáo 4–5 tuổi">
           <p class="date"><time datetime="2012-05">Tháng 5, 2012</time><span class="event-school">Trường Mầm non Kỳ Trinh · Mẫu giáo 4–5 tuổi</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Bé khỏe – Bé ngoan</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Healthy, Well-Behaved Child">Bé khỏe – Bé ngoan</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường Mầm non Kỳ Trinh" data-class="Mẫu giáo 5 tuổi">
           <p class="date"><time datetime="2013-05">Tháng 5, 2013</time><span class="event-school">Trường Mầm non Kỳ Trinh · Mẫu giáo 5 tuổi</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Bé khỏe – Bé ngoan – Xuất sắc</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Healthy, Well-Behaved & Outstanding">Bé khỏe – Bé ngoan – Xuất sắc</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường Tiểu học Kỳ Trinh" data-class="Lớp 1A">
           <p class="date"><time datetime="2014-05">Tháng 5, 2014</time><span class="event-school">Trường Tiểu học Kỳ Trinh · Lớp 1A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Học sinh giỏi</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Excellent Student">Học sinh giỏi</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường Tiểu học Kỳ Trinh" data-class="Lớp 2A">
           <p class="date"><time datetime="2015-05">Tháng 5, 2015</time><span class="event-school">Trường Tiểu học Kỳ Trinh · Lớp 2A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Hoàn thành tốt nội dung học tập các môn học</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Good Achievement in All Subjects">Hoàn thành tốt nội dung học tập các môn học</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường Tiểu học Kỳ Trinh" data-class="Lớp 3A">
           <p class="date"><time datetime="2016-05">Tháng 5, 2016</time><span class="event-school">Trường Tiểu học Kỳ Trinh · Lớp 3A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Hoàn thành xuất sắc các môn học và hoạt động giáo dục</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Outstanding Achievement in All Subjects and Educational Activities">Hoàn thành xuất sắc các môn học và hoạt động giáo dục</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường Tiểu học Kỳ Trinh" data-class="Lớp 4A">
           <p class="date"><time datetime="2017-05">Tháng 5, 2017</time><span class="event-school">Trường Tiểu học Kỳ Trinh · Lớp 4A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Hoàn thành xuất sắc các môn học và hoạt động giáo dục</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Outstanding Achievement in All Subjects and Educational Activities">Hoàn thành xuất sắc các môn học và hoạt động giáo dục</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường Tiểu học Kỳ Trinh" data-class="Lớp 5A">
           <p class="date"><time datetime="2018-05">Tháng 5, 2018</time><span class="event-school">Trường Tiểu học Kỳ Trinh · Lớp 5A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Hoàn thành xuất sắc nhiệm vụ học tập và rèn luyện</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Outstanding Performance in Study and Conduct">Hoàn thành xuất sắc nhiệm vụ học tập và rèn luyện</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THCS Kỳ Trinh" data-class="Lớp 6A">
           <p class="date"><time datetime="2019-05">Tháng 5, 2019</time><span class="event-school">Trường THCS Kỳ Trinh · Lớp 6A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Excellent Student">Học sinh Giỏi</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THCS Kỳ Trinh" data-class="Lớp 7A">
           <p class="date"><time datetime="2020-07">Tháng 7, 2020</time><span class="event-school">Trường THCS Kỳ Trinh · Lớp 7A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Excellent Student">Học sinh Giỏi</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THCS Trinh Lợi" data-class="Lớp 8A">
           <p class="date"><time datetime="2021-05">Tháng 5, 2021</time><span class="event-school">Trường THCS Trinh Lợi · Lớp 8A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VI, khối THCS</span><br /><span class="detail">Chứng nhận của Ban tổ chức</span></li>
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
-            <li><span class="achievement">Đạt giải môn Toán – kỳ thi học sinh giỏi cấp trường</span><br /><span class="detail">Giấy chứng nhận</span></li>
-            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VI</span><br /><span class="detail">Giấy chứng nhận của UBND TX Kỳ Anh</span></li>
-            <li><span class="achievement">Giải Ba – Vật lý, kỳ thi học sinh giỏi lớp 9 cấp thị xã</span><br /><span class="detail">Giấy chứng nhận</span></li>
+            <li><span class="achievement" data-en="Second Prize — Ky Anh Township Young Informatics Contest VI, Lower Secondary Division">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VI, khối THCS</span><br /><span class="detail" data-en="Certificate from the Organizing Committee">Chứng nhận của Ban tổ chức</span></li>
+            <li><span class="achievement" data-en="Excellent Student">Học sinh Giỏi</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Second Prize — Ky Anh Township Young Informatics Contest VI">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VI</span><br /><span class="detail" data-en="Certificate from the Ky Anh Township People's Committee">Giấy chứng nhận của UBND TX Kỳ Anh</span></li>
           </ul>
         </li>
-        <li class="event" data-school="Trường THCS Trinh Lợi" data-class="Lớp 9A">
-          <p class="date"><time datetime="2022-04">Tháng 4, 2022</time><span class="event-school">Trường THCS Trinh Lợi · Lớp 9A</span></p>
+        <li class="event" data-school="Trường THCS Sông Trí" data-class="Lớp 8A">
+          <p class="date"><time datetime="2021-05">Tháng 5, 2021</time><span class="event-school">Trường THCS Sông Trí · Lớp 8A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Khuyến khích – Toán, kỳ thi chọn học sinh giỏi tỉnh lớp 9 THCS</span><br /><span class="detail">Giấy chứng nhận HSG tỉnh</span></li>
+            <li><span class="achievement" data-schools="Trường THCS Trinh Lợi|Trường THCS Sông Trí" data-en="Award in the School-Level Mathematics Competition">Đạt giải môn Toán – kỳ thi học sinh giỏi cấp trường</span><br /><span class="detail" data-en="Certificate">Giấy chứng nhận</span></li>
+            <li><span class="achievement" data-schools="Trường THCS Trinh Lợi|Trường THCS Sông Trí" data-en="Third Prize — Grade 9 Physics, Township Excellent Student Competition">Giải Ba – Vật lý, kỳ thi học sinh giỏi lớp 9 cấp thị xã</span><br /><span class="detail" data-en="Certificate">Giấy chứng nhận</span></li>
+          </ul>
+        </li>
+        <li class="event" data-school="Trường THCS Sông Trí" data-class="Lớp 9A">
+          <p class="date"><time datetime="2022-04">Tháng 4, 2022</time><span class="event-school">Trường THCS Sông Trí · Lớp 9A</span></p>
+          <ul class="achievement-list">
+            <li><span class="achievement" data-schools="Trường THCS Trinh Lợi|Trường THCS Sông Trí" data-en="Consolation Prize — Grade 9 Provincial Mathematics Competition">Giải Khuyến khích – Toán, kỳ thi chọn học sinh giỏi tỉnh lớp 9 THCS</span><br /><span class="detail" data-en="Provincial Excellent Student Certificate">Giấy chứng nhận HSG tỉnh</span></li>
+          </ul>
+        </li>
+        <li class="event" data-school="Trường THCS Sông Trí" data-class="Lớp 9A">
+          <p class="date"><time datetime="2022-05">Tháng 5, 2022</time><span class="event-school">Trường THCS Sông Trí · Lớp 9A</span></p>
+          <ul class="achievement-list">
+            <li><span class="achievement" data-schools="Trường THCS Trinh Lợi|Trường THCS Sông Trí" data-en="Consolation Prize — Grade 9 Township Mathematics Competition">Giải Khuyến khích – Toán, kỳ thi học sinh giỏi lớp 9 cấp thị xã</span><br /><span class="detail" data-en="Certificate">Giấy chứng nhận</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THCS Trinh Lợi" data-class="Lớp 9A">
           <p class="date"><time datetime="2022-05">Tháng 5, 2022</time><span class="event-school">Trường THCS Trinh Lợi · Lớp 9A</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Khuyến khích – Toán, kỳ thi học sinh giỏi lớp 9 cấp thị xã</span><br /><span class="detail">Giấy chứng nhận</span></li>
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Excellent Student">Học sinh Giỏi</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 10A4">
           <p class="date"><time datetime="2023-04">Tháng 4, 2023</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 10A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học 10, kỳ thi chọn học sinh giỏi cấp tỉnh</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Second Prize — Grade 10 Informatics, Provincial Excellent Student Competition">Giải Nhì – Tin học 10, kỳ thi chọn học sinh giỏi cấp tỉnh</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 10A4">
           <p class="date"><time datetime="2023-05">Tháng 5, 2023</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 10A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VII, khối THPT</span><br /><span class="detail">Chứng nhận</span></li>
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Second Prize — Ky Anh Township Young Informatics Contest VII, High School Division">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VII, khối THPT</span><br /><span class="detail" data-en="Certificate">Chứng nhận</span></li>
+            <li><span class="achievement" data-en="Excellent Student">Học sinh Giỏi</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 10A4">
           <p class="date"><time datetime="2023-08">Tháng 8, 2023</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 10A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học, kỳ thi học sinh giỏi lớp 10 cấp tỉnh</span><br /><span class="detail">Giấy khen của Chủ tịch UBND TX Kỳ Anh</span></li>
+            <li><span class="achievement" data-en="Second Prize — Grade 10 Provincial Informatics Competition">Giải Nhì – Tin học, kỳ thi học sinh giỏi lớp 10 cấp tỉnh</span><br /><span class="detail" data-en="Certificate of Merit from the Chairman of the Ky Anh Township People's Committee">Giấy khen của Chủ tịch UBND TX Kỳ Anh</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 11A4">
           <p class="date"><time datetime="2024-03">Tháng 3, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 11A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học, kỳ thi học sinh giỏi tỉnh lớp 11</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Second Prize — Grade 11 Provincial Informatics Competition">Giải Nhì – Tin học, kỳ thi học sinh giỏi tỉnh lớp 11</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 11A4">
           <p class="date"><time datetime="2024-05">Tháng 5, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 11A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VIII, khối THPT</span><br /><span class="detail">Chứng nhận của Ban tổ chức</span></li>
-            <li><span class="achievement">Học sinh Giỏi</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Second Prize — Ky Anh Township Young Informatics Contest VIII, High School Division">Giải Nhì – Tin học trẻ TX Kỳ Anh lần VIII, khối THPT</span><br /><span class="detail" data-en="Certificate from the Organizing Committee">Chứng nhận của Ban tổ chức</span></li>
+            <li><span class="achievement" data-en="Excellent Student">Học sinh Giỏi</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 11">
           <p class="date"><time datetime="2024-08">Tháng 8, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 11</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Nhì – Học sinh giỏi cấp tỉnh môn Tin học lớp 11</span><br /><span class="detail">Biểu dương của UBND TX Kỳ Anh</span></li>
+            <li><span class="achievement" data-en="Second Prize — Grade 11 Provincial Informatics Competition">Giải Nhì – Học sinh giỏi cấp tỉnh môn Tin học lớp 11</span><br /><span class="detail" data-en="Commendation from the Ky Anh Township People's Committee">Biểu dương của UBND TX Kỳ Anh</span></li>
           </ul>
         </li>
-        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp/Chi đoàn 11A4">
-          <p class="date"><time datetime="2024-09">Tháng 9, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Lớp/Chi đoàn 11A4</span></p>
+        <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 11A4">
+          <p class="date"><time datetime="2024-09">Tháng 9, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 11A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Thành tích xuất sắc trong công tác Đoàn và phong trào thanh niên</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Outstanding Achievement in Youth Union Work and Youth Activities">Thành tích xuất sắc trong công tác Đoàn và phong trào thanh niên</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 12A4">
           <p class="date"><time datetime="2024-12">Tháng 12, 2024</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 12A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Giải Ba – Tin học, kỳ thi học sinh giỏi tỉnh lớp 12</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Third Prize — Grade 12 Provincial Informatics Competition">Giải Ba – Tin học, kỳ thi học sinh giỏi tỉnh lớp 12</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         <li class="event" data-school="Trường THPT Kỳ Anh" data-class="Lớp 12A4">
           <p class="date"><time datetime="2025-05">Tháng 5, 2025</time><span class="event-school">Trường THPT Kỳ Anh · Lớp 12A4</span></p>
           <ul class="achievement-list">
-            <li><span class="achievement">Học sinh Xuất sắc</span><br /><span class="detail">Giấy khen</span></li>
+            <li><span class="achievement" data-en="Outstanding Student">Học sinh Xuất sắc</span><br /><span class="detail" data-en="Certificate of Merit">Giấy khen</span></li>
           </ul>
         </li>
         </ol>
@@ -490,11 +566,79 @@
     const progressFill = progressBar?.querySelector("span");
     const currentMilestone = document.querySelector("#current-milestone");
     const scrollPercent = document.querySelector("#scroll-percent");
-    const currentSchool = document.querySelector("#current-school");
-    const currentClass = document.querySelector("#current-class");
+    const currentLabel = document.querySelector("#current-label");
+    const langToggle = document.querySelector("#lang-toggle");
+    const themeToggle = document.querySelector("#theme-toggle");
+    const achievements = [...document.querySelectorAll(".achievement")];
+    const localizedNodes = [...document.querySelectorAll("[data-en]")].map((node) => ({
+      node,
+      vietnamese: node.textContent
+    }));
+    const state = { language: "vi", theme: "light" };
 
-    if (timeline && events.length && progressBar && progressFill && currentMilestone && scrollPercent && currentSchool && currentClass) {
+    const englishMonths = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    const englishSchools = {
+      "Trường Mầm non Kỳ Trinh": "Ky Trinh Kindergarten",
+      "Trường Tiểu học Kỳ Trinh": "Ky Trinh Primary School",
+      "Trường THCS Kỳ Trinh": "Ky Trinh Lower Secondary School",
+      "Trường THCS Trinh Lợi": "Trinh Loi Lower Secondary School",
+      "Trường THCS Sông Trí": "Song Tri Lower Secondary School",
+      "Trường THPT Kỳ Anh": "Ky Anh High School"
+    };
+    const englishClasses = {
+      "Mẫu giáo 3–4 tuổi": "Kindergarten, ages 3–4",
+      "Mẫu giáo 4–5 tuổi": "Kindergarten, ages 4–5",
+      "Mẫu giáo 5 tuổi": "Kindergarten, age 5",
+      "Lớp 1A": "Grade 1A",
+      "Lớp 2A": "Grade 2A",
+      "Lớp 3A": "Grade 3A",
+      "Lớp 4A": "Grade 4A",
+      "Lớp 5A": "Grade 5A",
+      "Lớp 6A": "Grade 6A",
+      "Lớp 7A": "Grade 7A",
+      "Lớp 8A": "Grade 8A",
+      "Lớp 9A": "Grade 9A",
+      "Lớp 10A4": "Grade 10A4",
+      "Lớp 11A4": "Grade 11A4",
+      "Lớp 11": "Grade 11",
+      "Lớp 12A4": "Grade 12A4"
+    };
+
+    if (timeline && events.length && progressBar && progressFill && currentMilestone && scrollPercent && currentLabel && langToggle && themeToggle) {
       document.body.classList.add("scroll-enhanced");
+
+      const renderAwardContexts = () => {
+        achievements.forEach((achievement) => {
+          const event = achievement.closest(".event");
+          if (!event) return;
+          const schools = achievement.dataset.schools?.split("|") ?? [event.dataset.school];
+          const schoolNames = schools.map((school) => state.language === "en" ? englishSchools[school] : school);
+          const grade = event.dataset.class;
+          const className = state.language === "en" ? englishClasses[grade] : grade;
+          const context = `${className} · ${schoolNames.join(" + ")}`;
+          achievement.dataset.awardContext = context;
+          achievement.tabIndex = 0;
+          achievement.setAttribute("aria-label", `${achievement.textContent.trim()} — ${context}`);
+        });
+      };
+
+      const positionAwardTooltip = (achievement) => {
+        const bounds = achievement.getBoundingClientRect();
+        const tooltipWidth = Math.min(320, window.innerWidth - 48);
+        const left = Math.max(24, Math.min(bounds.left, window.innerWidth - tooltipWidth - 24));
+        const below = bounds.top < 80;
+        achievement.style.setProperty("--award-tooltip-left", `${left}px`);
+        achievement.style.setProperty("--award-tooltip-top", `${below ? bounds.bottom : bounds.top}px`);
+        achievement.dataset.tooltipPlacement = below ? "below" : "above";
+      };
+
+      achievements.forEach((achievement) => {
+        achievement.addEventListener("pointerenter", () => positionAwardTooltip(achievement));
+        achievement.addEventListener("focus", () => positionAwardTooltip(achievement));
+      });
 
       const observer = "IntersectionObserver" in window
         ? new IntersectionObserver((entries) => {
@@ -533,16 +677,55 @@
         events.forEach((event) => {
           const isActive = event === activeEvent;
           event.classList.toggle("is-active", isActive);
+          const date = event.querySelector("time");
           if (isActive) {
             event.setAttribute("aria-current", "step");
-            const date = event.querySelector("time");
             if (date) currentMilestone.textContent = date.textContent;
-            currentSchool.textContent = event.dataset.school;
-            currentClass.textContent = event.dataset.class;
           } else {
             event.removeAttribute("aria-current");
           }
         });
+      };
+
+      const renderLanguage = () => {
+        const english = state.language === "en";
+        document.documentElement.lang = state.language;
+        document.documentElement.dataset.lang = state.language;
+
+        localizedNodes.forEach(({ node, vietnamese }) => {
+          node.textContent = english ? node.dataset.en : vietnamese;
+        });
+        renderAwardContexts();
+
+        events.forEach((event) => {
+          const date = event.querySelector("time");
+          if (!date) return;
+          const [year, month] = date.dateTime.split("-");
+          date.textContent = english
+            ? `${englishMonths[Number(month) - 1]} ${year}`
+            : `Tháng ${Number(month)}, ${year}`;
+        });
+
+        const description = document.querySelector("#page-description");
+        langToggle.textContent = english ? "🇻🇳 vietnamese" : "🇬🇧 english";
+        langToggle.setAttribute("aria-label", english ? "switch to vietnamese" : "switch to english");
+        themeToggle.textContent = state.theme === "light"
+          ? (english ? "🌙 dark" : "🌙 tối")
+          : (english ? "☀️ light" : "☀️ sáng");
+        themeToggle.setAttribute("aria-pressed", String(state.theme === "dark"));
+        themeToggle.setAttribute("aria-label", state.theme === "light"
+          ? (english ? "switch to dark mode" : "chuyển sang giao diện tối")
+          : (english ? "switch to light mode" : "chuyển sang giao diện sáng"));
+        progressBar.setAttribute("aria-label", english ? "Achievement timeline progress" : "Tiến độ timeline thành tích");
+        document.title = english
+          ? "Education Timeline — Phạm Minh Dũng"
+          : "Hành trình học tập — Phạm Minh Dũng";
+        if (description) {
+          description.content = english
+            ? "Phạm Minh Dũng's education history and achievements timeline."
+            : "Hành trình học tập và thành tích của Phạm Minh Dũng.";
+        }
+        updateTimeline();
       };
 
       const requestTimelineUpdate = () => {
@@ -556,7 +739,16 @@
 
       window.addEventListener("scroll", requestTimelineUpdate, { passive: true });
       window.addEventListener("resize", requestTimelineUpdate);
-      updateTimeline();
+      langToggle.addEventListener("click", () => {
+        state.language = state.language === "en" ? "vi" : "en";
+        renderLanguage();
+      });
+      themeToggle.addEventListener("click", () => {
+        state.theme = state.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = state.theme;
+        renderLanguage();
+      });
+      renderLanguage();
     }
   </script>
 </body>
