@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" id="page-description" content="A few of my favorite Spotify playlists." />
+  <meta name="description" id="page-description" content="My favorite Spotify and SoundCloud playlists." />
   <title>my favorite music</title>
   <style>
     @font-face {
@@ -145,6 +145,27 @@
       border: 0;
     }
 
+    .playlist-card iframe.soundcloud-embed {
+      height: 300px;
+    }
+
+    .soundcloud-credit {
+      margin-top: 8px;
+      color: var(--subtext-color);
+      font-size: 0.72rem;
+      overflow-wrap: anywhere;
+    }
+
+    .soundcloud-credit a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .soundcloud-credit a:hover,
+    .soundcloud-credit a:focus-visible {
+      text-decoration: underline;
+    }
+
     @media (max-width: 700px) {
       body { padding: 28px 14px; }
       .top-bar { top: 10px; margin-bottom: 28px; }
@@ -169,18 +190,28 @@
       <p class="subtitle" data-en="a few playlists i keep coming back to.">một vài playlist mình thường nghe.</p>
     </header>
 
-    <div class="playlist-grid" role="region" aria-label="Spotify playlists">
-      <section class="playlist-card" aria-label="Spotify playlist 1">
-        <iframe data-testid="embed-iframe" title="Spotify playlist 1" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/4hqYhr2bkxIiYMuW8MwVuV?utm_source=generator&amp;si=12258b3b3a344c26" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <div class="playlist-grid" role="region" aria-label="Music playlists">
+      <section class="playlist-card" aria-label="Spotify playlist 1: Eyes">
+        <iframe data-testid="embed-iframe" title="Spotify playlist 1: Eyes" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/0nTG8sfdYCNBNWJdgDH9g4?utm_source=generator&amp;si=006f2c3dc5e742b0" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </section>
-      <section class="playlist-card" aria-label="Spotify playlist 2">
-        <iframe data-testid="embed-iframe" title="Spotify playlist 2" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/0nTG8sfdYCNBNWJdgDH9g4?utm_source=generator&amp;si=006f2c3dc5e742b0" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <section class="playlist-card" aria-label="Spotify playlist 2: Fire">
+        <iframe data-testid="embed-iframe" title="Spotify playlist 2: Fire" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7hqUvCvlRrKggQMVhQfdjR?utm_source=generator&amp;si=746f7914483945d9" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </section>
-      <section class="playlist-card" aria-label="Spotify playlist 3">
-        <iframe data-testid="embed-iframe" title="Spotify playlist 3" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7hqUvCvlRrKggQMVhQfdjR?utm_source=generator&amp;si=746f7914483945d9" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <section class="playlist-card" aria-label="Spotify playlist 3: Nhạc Trung Này">
+        <iframe data-testid="embed-iframe" title="Spotify playlist 3: Nhạc Trung Này" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7svEqt67izltFBi2uBr1Kp?utm_source=generator&amp;si=c3883400a96c4e8d" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </section>
-      <section class="playlist-card" aria-label="Spotify playlist 4">
-        <iframe data-testid="embed-iframe" title="Spotify playlist 4" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7svEqt67izltFBi2uBr1Kp?utm_source=generator&amp;si=c3883400a96c4e8d" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <section class="playlist-card" aria-label="Spotify playlist 4: Beast Mode">
+        <iframe data-testid="embed-iframe" title="Spotify playlist 4: Beast Mode" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/4hqYhr2bkxIiYMuW8MwVuV?utm_source=generator&amp;si=12258b3b3a344c26" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </section>
+      <section class="playlist-card" aria-label="Spotify playlist 5: Weird AF">
+        <iframe data-testid="embed-iframe" title="Spotify playlist 5: Weird AF" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7JD5YXYCgCiztvaoHENfj9?utm_source=generator&amp;si=3bf4f76eb5444409" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </section>
+      <section class="playlist-card" aria-label="SoundCloud playlist: rửa bát">
+        <iframe class="soundcloud-embed" title="SoundCloud playlist: rửa bát" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1876669046&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&amp;visual=true" width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+        <div class="soundcloud-credit">
+          <a href="https://soundcloud.com/vincentphmd" title="vincent" target="_blank" rel="noopener noreferrer">vincent</a>
+          · <a href="https://soundcloud.com/vincentphmd/sets/vl-nhac" title="rửa bát" target="_blank" rel="noopener noreferrer">rửa bát</a>
+        </div>
       </section>
     </div>
   </main>
@@ -214,8 +245,8 @@
       homeLink.textContent = english ? "← home" : "← trang chủ";
       document.title = english ? "my favorite music" : "nhạc yêu thích";
       description.content = english
-        ? "A few of my favorite Spotify playlists."
-        : "Một vài playlist Spotify yêu thích của mình.";
+        ? "My favorite Spotify and SoundCloud playlists."
+        : "Playlist Spotify và SoundCloud yêu thích của mình.";
     };
 
     langToggle.addEventListener("click", () => {
