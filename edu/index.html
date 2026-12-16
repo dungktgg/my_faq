@@ -78,26 +78,6 @@
       background: var(--card);
     }
 
-    .profile {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin: 0;
-    }
-
-    .profile div { min-width: 0; }
-
-    dt {
-      margin-bottom: 3px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    dd {
-      margin: 0;
-      font-weight: 700;
-    }
-
     .schools {
       display: grid;
       gap: 0;
@@ -127,7 +107,6 @@
     }
 
     .timeline-layout {
-      position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 220px;
       align-items: start;
@@ -140,25 +119,6 @@
       grid-row: 1;
     }
 
-    .school-connector {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-      pointer-events: none;
-    }
-
-    .school-connector path {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      opacity: 0.7;
-    }
-
     .school-context {
       position: sticky;
       top: 24px;
@@ -166,22 +126,13 @@
       grid-column: 2;
       grid-row: 1;
       padding: 16px;
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--accent);
-      background: var(--paper);
-    }
-
-    .school-context::before {
-      position: absolute;
-      top: 50%;
-      left: -7px;
-      width: 10px;
-      height: 10px;
-      border: 2px solid var(--paper);
-      border-radius: 50%;
-      background: var(--accent);
-      content: "";
-      transform: translateY(-50%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 18px;
+      background: rgba(255, 253, 249, 0.56);
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.9), 0 12px 32px rgba(36, 29, 25, 0.08);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      backdrop-filter: blur(18px) saturate(180%);
+      transition: background-color 400ms ease, box-shadow 500ms ease, backdrop-filter 500ms ease;
     }
 
     .school-context strong { display: block; }
@@ -247,8 +198,8 @@
       position: relative;
       padding: 12px 14px 22px;
       border: 1px solid transparent;
-      border-radius: 10px;
-      transition: opacity 400ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+      border-radius: 18px;
+      transition: opacity 400ms ease, transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 400ms ease, background 500ms ease, box-shadow 600ms ease, backdrop-filter 500ms ease;
     }
 
     .event:last-child { padding-bottom: 0; }
@@ -262,9 +213,14 @@
     }
 
     .event.is-active {
-      border-color: var(--line);
-      background: var(--card);
-      box-shadow: 0 8px 24px rgba(36, 29, 25, 0.06);
+      transform: translateY(-2px) scale(1.01);
+      border-color: rgba(255, 255, 255, 0.92);
+      background:
+        radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.88), transparent 58%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 253, 249, 0.42) 58%, rgba(255, 255, 255, 0.62));
+      box-shadow: 0 14px 36px rgba(36, 29, 25, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      backdrop-filter: blur(18px) saturate(180%);
     }
 
     .event::before {
@@ -309,12 +265,6 @@
     .achievement { font-weight: 700; }
     .detail { color: var(--muted); font-size: 0.94rem; }
 
-    .summary {
-      margin: 18px 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
     @media (max-width: 680px) {
       body { padding: 32px 14px 44px; }
       .panel { padding: 19px 16px; }
@@ -329,7 +279,6 @@
         font-variant-numeric: normal;
         font-weight: 400;
       }
-      .school-connector { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -342,6 +291,7 @@
       .scroll-enhanced .event {
         opacity: 1;
       }
+      .event.is-active { transform: none; }
     }
   </style>
 </head>
@@ -352,16 +302,6 @@
       <h1>Phạm Minh Dũng</h1>
       <p class="intro">15 năm học tập liên tục · 29 giấy khen, giấy chứng nhận và bằng biểu dương</p>
     </header>
-
-    <section class="panel" aria-labelledby="profile-title">
-      <h2 id="profile-title">Thông tin cá nhân</h2>
-      <dl class="profile">
-        <div>
-          <dt>Ngày sinh</dt>
-          <dd>07/08/2007</dd>
-        </div>
-      </dl>
-    </section>
 
     <section class="panel" aria-labelledby="school-title">
       <h2 id="school-title">Quá trình học tập</h2>
@@ -395,13 +335,10 @@
         <span></span>
       </div>
       <div class="timeline-layout">
-        <aside class="school-context" aria-label="Trường và lớp tại mốc đang xem" aria-live="polite">
+        <aside class="school-context" aria-label="Trường và lớp" aria-live="polite">
           <strong id="current-school">Trường Mầm non Kỳ Trinh</strong>
           <p id="current-class">Mẫu giáo 3–4 tuổi</p>
         </aside>
-        <svg class="school-connector" aria-hidden="true" focusable="false">
-          <path id="school-connector-path"></path>
-        </svg>
         <ol class="timeline">
         <li class="event" data-school="Trường Mầm non Kỳ Trinh" data-class="Mẫu giáo 3–4 tuổi">
           <p class="date"><time datetime="2011-05">Tháng 5, 2011</time><span class="event-school">Trường Mầm non Kỳ Trinh · Mẫu giáo 3–4 tuổi</span></p>
@@ -544,12 +481,10 @@
         </li>
         </ol>
       </div>
-      <p class="summary">Tổng cộng 29 văn bằng khen thưởng; số liệu đã loại 3 ảnh trùng lặp trong 32 ảnh.</p>
     </section>
   </main>
   <script>
     const timeline = document.querySelector(".timeline");
-    const timelineLayout = document.querySelector(".timeline-layout");
     const events = [...document.querySelectorAll(".event")];
     const progressBar = document.querySelector("#scroll-progress");
     const progressFill = progressBar?.querySelector("span");
@@ -557,10 +492,8 @@
     const scrollPercent = document.querySelector("#scroll-percent");
     const currentSchool = document.querySelector("#current-school");
     const currentClass = document.querySelector("#current-class");
-    const schoolContext = document.querySelector(".school-context");
-    const schoolConnectorPath = document.querySelector("#school-connector-path");
 
-    if (timeline && timelineLayout && events.length && progressBar && progressFill && currentMilestone && scrollPercent && currentSchool && currentClass && schoolContext && schoolConnectorPath) {
+    if (timeline && events.length && progressBar && progressFill && currentMilestone && scrollPercent && currentSchool && currentClass) {
       document.body.classList.add("scroll-enhanced");
 
       const observer = "IntersectionObserver" in window
@@ -578,24 +511,6 @@
       }
 
       let frameRequested = false;
-      const updateSchoolConnector = (activeEvent) => {
-        const layoutRect = timelineLayout.getBoundingClientRect();
-        const eventRect = activeEvent.getBoundingClientRect();
-        const schoolRect = schoolContext.getBoundingClientRect();
-        const width = timelineLayout.clientWidth;
-        const height = timelineLayout.clientHeight;
-        const startX = eventRect.right - layoutRect.left;
-        const startY = eventRect.top + eventRect.height / 2 - layoutRect.top;
-        const endX = schoolRect.left - layoutRect.left;
-        const endY = schoolRect.top + schoolRect.height / 2 - layoutRect.top;
-
-        schoolConnectorPath.ownerSVGElement.setAttribute("viewBox", `0 0 ${width} ${height}`);
-        schoolConnectorPath.setAttribute(
-          "d",
-          `M ${startX} ${startY} C ${startX + 20} ${startY}, ${endX - 20} ${endY}, ${endX} ${endY}`
-        );
-      };
-
       const updateTimeline = () => {
         const viewportMarker = window.scrollY + window.innerHeight * 0.52;
         const timelineStart = timeline.getBoundingClientRect().top + window.scrollY;
@@ -610,7 +525,6 @@
               return event.getBoundingClientRect().top + window.scrollY <= viewportMarker ? event : active;
             }, events[0]);
 
-        updateSchoolConnector(activeEvent);
         timeline.style.setProperty("--timeline-progress", String(progress));
         progressFill.style.transform = `scaleX(${progress})`;
         progressBar.setAttribute("aria-valuenow", String(percent));
