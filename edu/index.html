@@ -127,17 +127,42 @@
     }
 
     .timeline-layout {
+      position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 220px;
       align-items: start;
-      gap: 28px;
+      gap: 48px;
     }
 
-    .timeline { grid-column: 1; grid-row: 1; }
+    .timeline {
+      z-index: 2;
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .school-connector {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .school-connector path {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      opacity: 0.7;
+    }
 
     .school-context {
       position: sticky;
       top: 24px;
+      z-index: 2;
       grid-column: 2;
       grid-row: 1;
       padding: 16px;
@@ -146,13 +171,17 @@
       background: var(--paper);
     }
 
-    .school-context-label {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--muted);
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .school-context::before {
+      position: absolute;
+      top: 50%;
+      left: -7px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+      transform: translateY(-50%);
     }
 
     .school-context strong { display: block; }
@@ -172,10 +201,13 @@
     .timeline-status strong { color: var(--ink); }
 
     .scroll-progress {
-      height: 3px;
-      margin-bottom: 22px;
+      position: fixed;
+      z-index: 100;
+      inset: 0 0 auto;
+      height: 4px;
       overflow: hidden;
       background: var(--line);
+      pointer-events: none;
     }
 
     .scroll-progress span {
@@ -213,25 +245,31 @@
 
     .event {
       position: relative;
-      padding: 0 0 22px;
+      padding: 12px 14px 22px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      transition: opacity 400ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
     }
 
     .event:last-child { padding-bottom: 0; }
 
     .scroll-enhanced .event {
       opacity: 0.28;
-      transform: translateY(12px);
-      transition: opacity 400ms ease, transform 400ms ease;
     }
 
     .scroll-enhanced .event.is-visible {
       opacity: 1;
-      transform: translateY(0);
+    }
+
+    .event.is-active {
+      border-color: var(--line);
+      background: var(--card);
+      box-shadow: 0 8px 24px rgba(36, 29, 25, 0.06);
     }
 
     .event::before {
       position: absolute;
-      top: 7px;
+      top: 18px;
       left: -24px;
       width: 9px;
       height: 9px;
@@ -291,6 +329,7 @@
         font-variant-numeric: normal;
         font-weight: 400;
       }
+      .school-connector { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -302,7 +341,6 @@
       }
       .scroll-enhanced .event {
         opacity: 1;
-        transform: none;
       }
     }
   </style>
@@ -357,11 +395,13 @@
         <span></span>
       </div>
       <div class="timeline-layout">
-        <aside class="school-context" aria-live="polite">
-          <span class="school-context-label">Trường tại mốc đang xem</span>
+        <aside class="school-context" aria-label="Trường và lớp tại mốc đang xem" aria-live="polite">
           <strong id="current-school">Trường Mầm non Kỳ Trinh</strong>
           <p id="current-class">Mẫu giáo 3–4 tuổi</p>
         </aside>
+        <svg class="school-connector" aria-hidden="true" focusable="false">
+          <path id="school-connector-path"></path>
+        </svg>
         <ol class="timeline">
         <li class="event" data-school="Trường Mầm non Kỳ Trinh" data-class="Mẫu giáo 3–4 tuổi">
           <p class="date"><time datetime="2011-05">Tháng 5, 2011</time><span class="event-school">Trường Mầm non Kỳ Trinh · Mẫu giáo 3–4 tuổi</span></p>
@@ -509,6 +549,7 @@
   </main>
   <script>
     const timeline = document.querySelector(".timeline");
+    const timelineLayout = document.querySelector(".timeline-layout");
     const events = [...document.querySelectorAll(".event")];
     const progressBar = document.querySelector("#scroll-progress");
     const progressFill = progressBar?.querySelector("span");
@@ -516,8 +557,10 @@
     const scrollPercent = document.querySelector("#scroll-percent");
     const currentSchool = document.querySelector("#current-school");
     const currentClass = document.querySelector("#current-class");
+    const schoolContext = document.querySelector(".school-context");
+    const schoolConnectorPath = document.querySelector("#school-connector-path");
 
-    if (timeline && events.length && progressBar && progressFill && currentMilestone && scrollPercent && currentSchool && currentClass) {
+    if (timeline && timelineLayout && events.length && progressBar && progressFill && currentMilestone && scrollPercent && currentSchool && currentClass && schoolContext && schoolConnectorPath) {
       document.body.classList.add("scroll-enhanced");
 
       const observer = "IntersectionObserver" in window
@@ -535,6 +578,24 @@
       }
 
       let frameRequested = false;
+      const updateSchoolConnector = (activeEvent) => {
+        const layoutRect = timelineLayout.getBoundingClientRect();
+        const eventRect = activeEvent.getBoundingClientRect();
+        const schoolRect = schoolContext.getBoundingClientRect();
+        const width = timelineLayout.clientWidth;
+        const height = timelineLayout.clientHeight;
+        const startX = eventRect.right - layoutRect.left;
+        const startY = eventRect.top + eventRect.height / 2 - layoutRect.top;
+        const endX = schoolRect.left - layoutRect.left;
+        const endY = schoolRect.top + schoolRect.height / 2 - layoutRect.top;
+
+        schoolConnectorPath.ownerSVGElement.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        schoolConnectorPath.setAttribute(
+          "d",
+          `M ${startX} ${startY} C ${startX + 20} ${startY}, ${endX - 20} ${endY}, ${endX} ${endY}`
+        );
+      };
+
       const updateTimeline = () => {
         const viewportMarker = window.scrollY + window.innerHeight * 0.52;
         const timelineStart = timeline.getBoundingClientRect().top + window.scrollY;
@@ -549,6 +610,7 @@
               return event.getBoundingClientRect().top + window.scrollY <= viewportMarker ? event : active;
             }, events[0]);
 
+        updateSchoolConnector(activeEvent);
         timeline.style.setProperty("--timeline-progress", String(progress));
         progressFill.style.transform = `scaleX(${progress})`;
         progressBar.setAttribute("aria-valuenow", String(percent));
