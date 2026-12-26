@@ -250,8 +250,11 @@
     </div>
   </main>
   <script>
-    const state = { lang: "en", baseTheme: "light" };
-    const playingPlayers = new Set();
+    const THEME_STORAGE_KEY = "music_theme";
+    const state = {
+      lang: "en",
+      theme: localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light"
+    };
     const description = document.querySelector("#page-description");
     const langToggle = document.querySelector("#lang-toggle");
     const themeToggle = document.querySelector("#theme-toggle");
@@ -261,34 +264,27 @@
       vietnamese: node.textContent
     }));
 
-    const getEffectiveTheme = () => {
-      if (playingPlayers.size === 0) return state.baseTheme;
-      return state.baseTheme === "light" ? "dark" : "light";
-    };
-
-    const setPlayingState = (playerId, isPlaying) => {
-      const before = playingPlayers.size > 0;
-      if (isPlaying) playingPlayers.add(playerId);
-      else playingPlayers.delete(playerId);
-      const after = playingPlayers.size > 0;
-      if (before !== after) render();
+    const lockDarkMode = () => {
+      if (state.theme === "dark") return;
+      state.theme = "dark";
+      localStorage.setItem(THEME_STORAGE_KEY, "dark");
+      render();
     };
 
     const render = () => {
       const english = state.lang === "en";
-      const effectiveTheme = getEffectiveTheme();
       document.documentElement.lang = state.lang;
       document.documentElement.dataset.lang = state.lang;
-      document.documentElement.dataset.theme = effectiveTheme;
+      document.documentElement.dataset.theme = state.theme;
       localizedNodes.forEach(({ node, vietnamese }) => {
         node.textContent = english ? node.dataset.en : vietnamese;
       });
       langToggle.textContent = english ? "🇻🇳 vietnamese" : "🇬🇧 english";
       langToggle.setAttribute("aria-label", english ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh");
-      themeToggle.textContent = effectiveTheme === "light"
+      themeToggle.textContent = state.theme === "light"
         ? (english ? "🌙 dark" : "🌙 tối")
         : (english ? "☀️ light" : "☀️ sáng");
-      themeToggle.setAttribute("aria-label", effectiveTheme === "light"
+      themeToggle.setAttribute("aria-label", state.theme === "light"
         ? (english ? "Switch to dark mode" : "Chuyển sang giao diện tối")
         : (english ? "Switch to light mode" : "Chuyển sang giao diện sáng"));
       homeLink.textContent = english ? "← home" : "← trang chủ";
@@ -303,15 +299,15 @@
       render();
     });
     themeToggle.addEventListener("click", () => {
-      state.baseTheme = state.baseTheme === "light" ? "dark" : "light";
+      state.theme = state.theme === "light" ? "dark" : "light";
+      localStorage.setItem(THEME_STORAGE_KEY, state.theme);
       render();
     });
 
     window.onSpotifyIframeApiReady = (IFrameAPI) => {
-      document.querySelectorAll(".spotify-slot").forEach((slot, index) => {
+      document.querySelectorAll(".spotify-slot").forEach((slot) => {
         const uri = slot.dataset.spotifyUri;
         if (!uri) return;
-        const playerId = `spotify-${index}`;
         const mount = document.createElement("div");
         slot.replaceChildren(mount);
         IFrameAPI.createController(
@@ -319,8 +315,7 @@
           { width: "100%", height: "352", uri },
           (controller) => {
             controller.addListener("playback_update", (event) => {
-              const isPlaying = Boolean(event && event.data && !event.data.isPaused);
-              setPlayingState(playerId, isPlaying);
+              if (event && event.data && !event.data.isPaused) lockDarkMode();
             });
           }
         );
@@ -334,10 +329,7 @@
       if (!iframe || !window.SC || !window.SC.Widget) return;
       soundCloudInitialized = true;
       const widget = window.SC.Widget(iframe);
-      const playerId = "soundcloud-0";
-      widget.bind(window.SC.Widget.Events.PLAY, () => setPlayingState(playerId, true));
-      widget.bind(window.SC.Widget.Events.PAUSE, () => setPlayingState(playerId, false));
-      widget.bind(window.SC.Widget.Events.FINISH, () => setPlayingState(playerId, false));
+      widget.bind(window.SC.Widget.Events.PLAY, lockDarkMode);
     };
 
     window.addEventListener("load", () => {
