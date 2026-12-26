@@ -183,7 +183,7 @@
   </div>
 
   <div class="lightbox" id="bunbo-lightbox" aria-hidden="true">
-    <img id="bunbo-lightbox-img" src="" alt="bun bo hue" />
+    <img id="bunbo-lightbox-img" alt="bun bo hue" />
   </div>
 
   <script>
@@ -244,6 +244,7 @@
     lightbox.addEventListener("click", () => {
       lightbox.classList.remove("open");
       lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.removeAttribute("src");
     });
 
     document.addEventListener("keydown", (e) => {
@@ -251,6 +252,7 @@
       if (lightbox.classList.contains("open")) {
         lightbox.classList.remove("open");
         lightbox.setAttribute("aria-hidden", "true");
+        lightboxImg.removeAttribute("src");
       } else if (modal.classList.contains("open")) {
         closeGallery();
       }

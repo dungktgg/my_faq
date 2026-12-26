@@ -251,9 +251,23 @@
   </main>
   <script>
     const THEME_STORAGE_KEY = "music_theme";
+    const getSavedTheme = () => {
+      try {
+        return localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+      } catch {
+        return "light";
+      }
+    };
+    const saveTheme = (theme) => {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch {
+        // Ignore storage errors in restricted browsing modes.
+      }
+    };
     const state = {
       lang: "en",
-      theme: localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light"
+      theme: getSavedTheme()
     };
     const description = document.querySelector("#page-description");
     const langToggle = document.querySelector("#lang-toggle");
@@ -267,7 +281,7 @@
     const lockDarkMode = () => {
       if (state.theme === "dark") return;
       state.theme = "dark";
-      localStorage.setItem(THEME_STORAGE_KEY, "dark");
+      saveTheme("dark");
       render();
     };
 
@@ -300,7 +314,7 @@
     });
     themeToggle.addEventListener("click", () => {
       state.theme = state.theme === "light" ? "dark" : "light";
-      localStorage.setItem(THEME_STORAGE_KEY, state.theme);
+      saveTheme(state.theme);
       render();
     });
 

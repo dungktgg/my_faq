@@ -1702,17 +1702,46 @@
 
     const LAZY_THRESHOLD = 5; // <= 5 streams/month is considered lazy and pushed toward bottom
 
+    function readStorage(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : value;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function readJsonStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Ignore storage errors in restricted browsing modes.
+      }
+    }
+
     const state = {
-      lang: localStorage.getItem(STORAGE_LANG) || "en",
-      theme: localStorage.getItem(STORAGE_THEME) || "light",
+      lang: readStorage(STORAGE_LANG, "en"),
+      theme: readStorage(STORAGE_THEME, "light"),
       tab: "all",       // all | vn | global | fav | live | lazy
       topic: "all",     // all | valorant | lol | chess | fps | variety
       platform: "all",  // all | youtube | twitch | kick | tiktok | bilibili | nimo | soop | chzzk
       sort: "radar",    // radar | rank | streams | fav | name
       search: "",
-      favourites: new Set(JSON.parse(localStorage.getItem(STORAGE_FAVS) || "[]")),
-      customStreamers: JSON.parse(localStorage.getItem(STORAGE_CUSTOM) || "[]"),
-      avatarCache: JSON.parse(localStorage.getItem(STORAGE_AVATARS) || "{}"),
+      favourites: new Set(Array.isArray(readJsonStorage(STORAGE_FAVS, [])) ? readJsonStorage(STORAGE_FAVS, []) : []),
+      customStreamers: Array.isArray(readJsonStorage(STORAGE_CUSTOM, [])) ? readJsonStorage(STORAGE_CUSTOM, []) : [],
+      avatarCache: (() => {
+        const parsed = readJsonStorage(STORAGE_AVATARS, {});
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      })(),
       liveMap: {},
       liveFollowers: {},
       isSyncing: false,
@@ -1804,15 +1833,15 @@
     }
 
     function saveFavourites() {
-      localStorage.setItem(STORAGE_FAVS, JSON.stringify([...state.favourites]));
+      writeStorage(STORAGE_FAVS, JSON.stringify([...state.favourites]));
     }
 
     function saveCustom() {
-      localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(state.customStreamers));
+      writeStorage(STORAGE_CUSTOM, JSON.stringify(state.customStreamers));
     }
 
     function saveAvatars() {
-      localStorage.setItem(STORAGE_AVATARS, JSON.stringify(state.avatarCache));
+      writeStorage(STORAGE_AVATARS, JSON.stringify(state.avatarCache));
     }
 
     function toggleFavourite(id) {
@@ -2285,13 +2314,13 @@
 
       el("lang-toggle").addEventListener("click", () => {
         state.lang = state.lang === "en" ? "vi" : "en";
-        localStorage.setItem(STORAGE_LANG, state.lang);
+        writeStorage(STORAGE_LANG, state.lang);
         renderAll();
       });
 
       el("theme-toggle").addEventListener("click", () => {
         state.theme = state.theme === "light" ? "dark" : "light";
-        localStorage.setItem(STORAGE_THEME, state.theme);
+        writeStorage(STORAGE_THEME, state.theme);
         renderStatic();
       });
 
