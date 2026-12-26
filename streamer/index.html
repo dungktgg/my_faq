@@ -320,6 +320,8 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 230px;
       transition: border-color 0.15s ease, opacity 0.15s ease;
     }
 
@@ -1890,11 +1892,87 @@
       }, 15000);
     }
 
+    function updateLiveStats() {
+      const all = getAllStreamers();
+      const liveTotal = all.filter((x) => getStatusInfo(x.id).status === "live").length;
+      el("val-stat-live").textContent = String(liveTotal);
+    }
+
+    function updateCardInPlace(id) {
+      updateLiveStats();
+      const card = el("streamer-grid").querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+      if (!card) return;
+      const item = getAllStreamers().find((x) => x.id === id);
+      if (!item) return;
+
+      const s = t();
+      const info = getStatusInfo(id);
+      const isLive = info.status === "live";
+      const isChecking = info.status === "checking";
+      const isUnknown = info.status === "unknown";
+      const isLazy = getActivityTier(item.streamsPerMonth) === "lazy";
+
+      card.classList.toggle("is-live", isLive);
+      card.classList.toggle("is-lazy", isLazy && !isLive);
+
+      const badge = card.querySelector(".status-badge");
+      if (badge) {
+        const statusClass = isLive ? "live" : isChecking ? "checking" : isUnknown ? "unknown" : "off";
+        const statusText = isLive ? s.live : isChecking ? s.checking : isUnknown ? s.unknown : s.off;
+        badge.className = `status-badge ${statusClass}`;
+        badge.innerHTML = `<span class="dot"></span>${escapeHtml(statusText)}`;
+      }
+
+      const unitLabel = item.followerUnit === "subs" ? s.subs : s.followers;
+      const followerCell = card.querySelector(".metric-cell");
+      if (followerCell) {
+        followerCell.title = `${formatExact(item.currentFollowers)} ${unitLabel}`;
+        const valEl = followerCell.querySelector(".metric-val");
+        const lblEl = followerCell.querySelector(".metric-lbl");
+        if (valEl) valEl.textContent = formatCompact(item.currentFollowers);
+        if (lblEl) lblEl.textContent = `${unitLabel}${info.synced && item.primary === "twitch" ? ` · ${s.syncedBadge}` : ""}`;
+      }
+
+      const avatarBox = card.querySelector(".avatar-box");
+      const avatarUrl = getAvatarUrl(item);
+      if (avatarBox && avatarUrl) {
+        let img = avatarBox.querySelector("img");
+        if (!img) {
+          img = document.createElement("img");
+          img.alt = item.name;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.referrerPolicy = "no-referrer";
+          img.onerror = () => { img.style.display = "none"; };
+          avatarBox.appendChild(img);
+        } else if (img.getAttribute("src") !== avatarUrl) {
+          img.style.display = "";
+          img.src = avatarUrl;
+        }
+      }
+
+      let uptimeEl = card.querySelector(".uptime-note");
+      if (isLive && info.uptime) {
+        if (!uptimeEl) {
+          uptimeEl = document.createElement("div");
+          uptimeEl.className = "uptime-note";
+          const platformsRow = card.querySelector(".platforms-row");
+          if (platformsRow) card.insertBefore(uptimeEl, platformsRow);
+        }
+        uptimeEl.textContent = `● ${info.uptime}`;
+      } else if (uptimeEl) {
+        uptimeEl.remove();
+      }
+
+      const watchBtn = card.querySelector(".watch-btn");
+      if (watchBtn) watchBtn.textContent = isLive ? s.watchLive : s.watchStream;
+    }
+
     async function checkTwitchStreamer(s) {
       if (!s.twitchUser) return;
       const prev = state.liveMap[s.id] || {};
       state.liveMap[s.id] = { ...prev, status: "checking" };
-      renderGridAndStats();
+      updateCardInPlace(s.id);
 
       try {
         const uptimePromise = fetchWithTimeout(`https://decapi.me/twitch/uptime/${encodeURIComponent(s.twitchUser)}`);
@@ -1950,7 +2028,7 @@
       } catch {
         state.liveMap[s.id] = { status: prev.status === "live" ? "live" : "off", synced: false };
       }
-      renderGridAndStats();
+      updateCardInPlace(s.id);
     }
 
     async function checkYoutubeStreamer(s) {
@@ -1959,7 +2037,7 @@
       if (prev.status === "live" && prev.source === "twitch") return;
 
       state.liveMap[s.id] = { ...prev, status: "checking" };
-      renderGridAndStats();
+      updateCardInPlace(s.id);
 
       try {
         const url = `https://r.jina.ai/http://www.youtube.com/${s.ytHandle}/live`;
@@ -1981,7 +2059,7 @@
           synced: false
         };
       }
-      renderGridAndStats();
+      updateCardInPlace(s.id);
     }
 
     async function runBatch(items, fn, concurrency = 4) {
@@ -2341,9 +2419,11 @@
         renderAll();
       });
 
+      let searchTimer = null;
       el("search-input").addEventListener("input", (e) => {
         state.search = e.target.value;
-        renderGridAndStats();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(renderGridAndStats, 80);
       });
 
       el("topic-filter").addEventListener("change", (e) => {
@@ -2371,7 +2451,6 @@
 
         if (action === "fav") {
           toggleFavourite(id);
-          renderStatic();
         } else if (action === "remove") {
           removeCustomStreamer(id);
         } else if (action === "check") {
@@ -2381,7 +2460,7 @@
           if (item.ytHandle && (!item.twitchUser || getStatusInfo(id).status !== "live")) {
             await checkYoutubeStreamer(item);
           }
-          renderStatic();
+          renderAll();
         }
       });
 

@@ -319,9 +319,11 @@
     });
 
     window.onSpotifyIframeApiReady = (IFrameAPI) => {
-      document.querySelectorAll(".spotify-slot").forEach((slot) => {
+      const mountSpotifySlot = (slot) => {
+        if (slot.dataset.spotifyReady === "true") return;
         const uri = slot.dataset.spotifyUri;
         if (!uri) return;
+        slot.dataset.spotifyReady = "true";
         const mount = document.createElement("div");
         slot.replaceChildren(mount);
         IFrameAPI.createController(
@@ -333,7 +335,23 @@
             });
           }
         );
-      });
+      };
+
+      const slots = [...document.querySelectorAll(".spotify-slot")];
+      if (!("IntersectionObserver" in window)) {
+        slots.forEach(mountSpotifySlot);
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          mountSpotifySlot(entry.target);
+        });
+      }, { rootMargin: "240px 0px" });
+
+      slots.forEach((slot) => observer.observe(slot));
     };
 
     let soundCloudInitialized = false;
